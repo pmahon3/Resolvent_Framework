@@ -592,3 +592,26 @@ theorem exampleB_hidden_rescaling (k c m y l β : ℝ) (hl : 0 < l) :
 
 #print axioms exampleA_hidden_rescaling
 #print axioms exampleB_hidden_rescaling
+
+/-- The leaky condition number in the smallest case. A reduced coefficient with score variance `m`, a kernel
+direction whose score is `ε` times a leak score of variance `a`, covariance `c` between the two scores: the Fisher
+information is `[[m, ε c], [ε c, ε² a]]`, and the quadratic form of its inverse on a target with differential
+`(g₁, g₂)` is `(g₁² ε² a − 2 g₁ g₂ ε c + g₂² m) / (m ε² a − ε² c²)`. Multiplied by `ε²` it is regular in `ε`. -/
+theorem leaky_condition_number (m a c g₁ g₂ ε : ℝ) (hε : ε ≠ 0) (hd : m * a - c ^ 2 ≠ 0) :
+    ε ^ 2 * ((g₁ ^ 2 * (ε ^ 2 * a) - 2 * g₁ * g₂ * (ε * c) + g₂ ^ 2 * m) / (m * (ε ^ 2 * a) - (ε * c) ^ 2))
+      = (g₁ ^ 2 * ε ^ 2 * a - 2 * g₁ * g₂ * ε * c + g₂ ^ 2 * m) / (m * a - c ^ 2) := by
+  have h : m * (ε ^ 2 * a) - (ε * c) ^ 2 = ε ^ 2 * (m * a - c ^ 2) := by ring
+  rw [h]
+  field_simp
+
+/-- Its value at `ε = 0` is the target's kernel component squared over the efficient leak information
+`a − c²/m`: the leak score's variance after regression on the reduced score. -/
+theorem leaky_condition_number_limit (m a c g₁ g₂ : ℝ) (hm : m ≠ 0) (hd : m * a - c ^ 2 ≠ 0) :
+    (g₁ ^ 2 * (0:ℝ) ^ 2 * a - 2 * g₁ * g₂ * 0 * c + g₂ ^ 2 * m) / (m * a - c ^ 2) = g₂ ^ 2 / (a - c ^ 2 / m) := by
+  have h : a - c ^ 2 / m = (m * a - c ^ 2) / m := by field_simp
+  rw [h]
+  field_simp
+  ring
+
+#print axioms leaky_condition_number
+#print axioms leaky_condition_number_limit

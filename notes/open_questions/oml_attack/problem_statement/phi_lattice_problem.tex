@@ -1,0 +1,305 @@
+% Draft problem statement. Prepared by Claude from the project record at the author's request, 2026-11-21.
+% reviewed: false. Not for circulation. Untracked when written (branch lean-identification-through-reduction).
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Stfa}{\operatorname{St}_{\mathrm{fa}}}
+\newcommand{\Stsig}{\operatorname{St}_{\sigma}}
+\newcommand{\Pow}{\mathcal{P}}
+\newcommand{\mc}{\textsuperscript{\textsf{L}}}   % machine-checked, see Section 5
+\newcommand{\unread}{\textsuperscript{$\dagger$}} % not re-read, see Section 5
+
+\title[Two-valued measures on lattice $\sigma$-classes]{Are $\sigma$-additive two-valued measures dense\\ on a $\sigma$-class that is a lattice?}
+\date{21 November 2026. Draft; not reviewed by the author; not for circulation.}
+
+\begin{document}
+\begin{abstract}
+A $\sigma$-class is a family of subsets of a set that is closed under complements and countable disjoint
+unions. We state the following problem. If a $\sigma$-class is a lattice under inclusion, is every finitely
+additive two-valued measure on it a pointwise limit of $\sigma$-additive two-valued measures? The answer is
+yes for $\sigma$-algebras and no for $\sigma$-classes in general. We record equivalent forms, the cases that are
+settled, the constraints on a counterexample and the neighbouring literature. No new result is claimed.
+\end{abstract}
+\maketitle
+
+Throughout, \emph{the project} refers to the research programme, with its working notes and Lean
+formalisation, in which this problem arose.
+
+
+\section{Setting}
+
+\begin{definition}
+Let $\Omega$ be a set. A family $\Delta\subseteq\Pow(\Omega)$ is a \emph{$\sigma$-class} if
+$\Omega\in\Delta$; $A\in\Delta$ implies $A^{c}\in\Delta$; and $\bigcup_{n}A_{n}\in\Delta$ for every sequence
+of pairwise disjoint $A_{n}\in\Delta$.
+\end{definition}
+
+A $\sigma$-class is closed under proper differences, since $B\setminus A=(B^{c}\cup A)^{c}$ for $A\subseteq B$.
+Ordered by inclusion and equipped with set complement it is a $\sigma$-orthocomplete orthomodular poset, and
+the posets that arise in this way are the \emph{concrete}, or set-representable, $\sigma$-logics
+\cite{Gudder1984,NavaraPtak1983}.
+
+\begin{definition}
+Let $\Delta$ be a $\sigma$-class. Two members $A,B\in\Delta$ are \emph{compatible} if $A\cap B\in\Delta$. A
+\emph{block} is a maximal family of pairwise compatible members. We say that $\Delta$ \emph{is a lattice} if
+every two members $A,B$ have a greatest lower bound $A\wedge B$ in $(\Delta,\subseteq)$; joins then exist by
+complementation.
+\end{definition}
+
+In a lattice $\sigma$-class $A\wedge B\subseteq A\cap B$, and the inclusion may be proper. If all pairs are
+compatible then $\Delta$ is closed under finite intersections and is therefore a $\sigma$-algebra.
+
+\begin{definition}
+A \emph{two-valued measure} on $\Delta$ is a map $m\colon\Delta\to\{0,1\}$ with $m(\Omega)=1$ and
+$m(A\cup B)=m(A)+m(B)$ for disjoint $A,B\in\Delta$. It is \emph{$\sigma$-additive} if
+$m\bigl(\bigcup_{n}A_{n}\bigr)=\sum_{n}m(A_{n})$ for pairwise disjoint sequences in $\Delta$. We write
+$\Stsig(\Delta)\subseteq\Stfa(\Delta)\subseteq\{0,1\}^{\Delta}$ for the two sets of measures, with the product
+topology. For $\omega\in\Omega$ the point mass $\delta_{\omega}$ belongs to $\Stsig(\Delta)$, and a measure of
+this form is \emph{concentrated at a point}.
+\end{definition}
+
+Two-valued measures are monotone, and $\Stfa(\Delta)$ is closed in $\{0,1\}^{\Delta}$, hence compact\mc.\footnote{Statements marked \mc\ are machine-checked; see Section~\ref{sec:verification}.}
+
+\begin{example}\label{ex:mo2}
+On $\Omega=\{1,2,3,4\}$ let $\Delta=\bigl\{\varnothing,\{1,2\},\{3,4\},\{1,3\},\{2,4\},\Omega\bigr\}$. This is a
+$\sigma$-class and a lattice with two blocks. It is not a $\sigma$-algebra: $\{1,2\}\wedge\{1,3\}=\varnothing$
+while $\{1,2\}\cap\{1,3\}=\{1\}\notin\Delta$.
+\end{example}
+
+\section{The problem}
+
+\begin{definition}
+A $\sigma$-class $\Delta$ has property $\Phi$ if $\Stsig(\Delta)$ is dense in $\Stfa(\Delta)$. Explicitly:
+for every $m\in\Stfa(\Delta)$ and every finite $F\subseteq\Delta$ there is $s\in\Stsig(\Delta)$ with
+$s|_{F}=m|_{F}$.
+\end{definition}
+
+The measure $s$ may depend on $F$ and need not be related to $m$ outside $F$.
+
+\begin{problem}\label{prob:main}
+Does every $\sigma$-class that is a lattice have property $\Phi$?
+\end{problem}
+
+\begin{conjecture}\label{conj:main}
+It does.
+\end{conjecture}
+
+\begin{proposition}[equivalent forms\mc]\label{prop:forms}
+For a $\sigma$-class $\Delta$ the following are equivalent.
+\begin{enumerate}
+\item $\Delta$ has property $\Phi$.
+\item Whenever some $m\in\Stfa(\Delta)$ is identically $1$ on a finite family
+$\mathcal{C}\subseteq\Delta$, some $s\in\Stsig(\Delta)$ is identically $1$ on $\mathcal{C}$.
+\end{enumerate}
+\end{proposition}
+
+Call a pair $(F,m)$, with $F\subseteq\Delta$ finite and $m\in\Stfa(\Delta)$, a \emph{witness} if no
+$s\in\Stsig(\Delta)$ agrees with $m$ on $F$. Since point masses are $\sigma$-additive, a witness satisfies
+\begin{equation}\label{eq:kernel}
+\bigcap\{A\in F: m(A)=1\}\ \cap\ \bigcap\{A^{c}: A\in F,\ m(A)=0\}=\varnothing ,
+\end{equation}
+and in addition no element of $\Stsig(\Delta)$ that is not concentrated at a point may agree with $m$ on $F$.
+Both conditions together characterise witnesses.
+
+\begin{remark}\label{rem:refined}
+The form in which the question has been pursued restricts $\Delta$ further: it is required to be
+non-Boolean and \emph{essentially irreducible}, meaning that the quotient of $\Delta$ by the $\sigma$-ideal of
+its countable members has trivial centre. A positive answer to Problem~\ref{prob:main} settles the restricted
+form. A counterexample that is reducible would leave it open. The project's paper states its conjecture
+within the restricted class; its formalisation and working notes state the form of Problem~\ref{prob:main}.
+The restriction is not part of the formal statement.
+\end{remark}
+
+\section{What is known}
+
+\begin{proposition}\label{prop:boolean}
+Every $\sigma$-algebra has property $\Phi$, with $s$ a point mass.
+\end{proposition}
+\begin{proof}
+Let $m\in\Stfa(\Delta)$ and let $F\subseteq\Delta$ be finite. The atoms of the finite algebra generated by $F$
+lie in $\Delta$ and partition $\Omega$, so $m$ equals $1$ on exactly one atom $C$, and $C\neq\varnothing$. For
+$\omega\in C$ and $A\in F$ we have $m(A)=1$ iff $C\subseteq A$ iff $\omega\in A$.
+\end{proof}
+
+\begin{proposition}[finite $\Omega$\mc]\label{prop:finite}
+If $\Omega$ is finite then $\Stfa(\Delta)=\Stsig(\Delta)$. In particular Example~\ref{ex:mo2} is a
+non-Boolean lattice $\sigma$-class with property $\Phi$.
+\end{proposition}
+
+\begin{theorem}[two blocks\mc]\label{thm:two}
+Let $\Delta$ be a lattice $\sigma$-class, $m\in\Stfa(\Delta)$, and $F\subseteq\Delta$ finite and closed under
+complements. If the members of $F$ on which $m$ equals $1$ all lie in the union of two blocks, then some
+point mass agrees with $m$ on $F$.
+\end{theorem}
+
+\begin{theorem}[finite interfaces\mc]\label{thm:interface}
+Let $\Delta$ be a lattice $\sigma$-class. Suppose that for every block $M$ only finitely many members of $M$
+belong to a second block. Then $\Delta$ has property $\Phi$.
+\end{theorem}
+
+\begin{lemma}[meets and intersections\mc]\label{lem:squeeze}
+Let $\Delta$ be a lattice $\sigma$-class and $A,B\in\Delta$. If every point of $A\cap B$ lies in some member
+of $\Delta$ contained in $A\cap B$, then $A\cap B\in\Delta$.
+\end{lemma}
+\begin{proof}
+Each such member is a lower bound of $A$ and $B$, hence is contained in $A\wedge B$. So
+$A\cap B\subseteq A\wedge B\subseteq A\cap B$.
+\end{proof}
+
+\begin{corollary}[singletons\mc]\label{cor:singletons}
+A lattice $\sigma$-class that contains every singleton is a $\sigma$-algebra, and so has property $\Phi$.
+\end{corollary}
+
+Without the lattice hypothesis property $\Phi$ fails.
+
+\begin{example}\label{ex:poset}
+Let $K=\{1,2,3,4\}$ and let $\mathcal{E}$ be the family of subsets of $K$ of even size. Put
+$\Omega=\omega_{1}\times K$, write $E^{x}=\{f:(x,f)\in E\}$ for the fibre of $E\subseteq\Omega$ over $x$, and let
+\[
+\Delta=\bigl\{E\subseteq\Omega:\ E^{x}\in\mathcal{E}\ \text{for all but countably many }x\in\omega_{1}\bigr\}.
+\]
+This is the construction of Binder and Navara \cite[Theorem~4]{BinderNavara1987} with fibre logic
+$\mathcal{E}$.
+
+\emph{$\Delta$ is a $\sigma$-class.} Complementation in $K$ preserves parity. A disjoint union of even subsets
+of $K$ is even, and a countable union of countable exceptional sets is countable.
+
+\emph{A finitely additive measure.} Let $t\colon\mathcal{E}\to\{0,1\}$ equal $1$ exactly on $K$, $\{1,2\}$,
+$\{1,3\}$ and $\{2,3\}$. Then $t$ is additive on $\mathcal{E}$: disjoint members of $\mathcal{E}$ with union in
+$\mathcal{E}$ are complementary or include $\varnothing$. Fix an ultrafilter $\mathcal{U}$ on $\omega_{1}$
+containing every co-countable set and put $m(E)=1$ iff $\{x: E^{x}\in\mathcal{E},\ t(E^{x})=1\}\in\mathcal{U}$. Fibrewise
+additivity of $t$ holds off a countable set, so $m\in\Stfa(\Delta)$. With $A_{1}=\omega_{1}\times\{1,2\}$,
+$A_{2}=\omega_{1}\times\{1,3\}$, $A_{3}=\omega_{1}\times\{2,3\}$ we have $m(A_{1})=m(A_{2})=m(A_{3})=1$ and
+$A_{1}\cap A_{2}\cap A_{3}=\varnothing$.
+
+\emph{Every $\sigma$-additive two-valued measure is a point mass.} Let $s\in\Stsig(\Delta)$. Then
+$\xi\mapsto s(\xi\times K)$ is a $\sigma$-additive two-valued measure on $\Pow(\omega_{1})$, hence concentrated
+at some $x$ by Ulam's theorem \cite{Ulam1930}. The set $\{x\}\times K$ is a disjoint union of four singletons,
+all in $\Delta$, so $s(\{(x,f)\})=1$ for some $f$, and monotonicity gives $s=\delta_{(x,f)}$.
+
+Hence no $s\in\Stsig(\Delta)$ equals $1$ on $A_{1},A_{2},A_{3}$, and $\Delta$ fails property $\Phi$.
+
+\emph{$\Delta$ is not a lattice.} The lower bounds of $A_{1}$ and $A_{2}$ are the members of $\Delta$ inside
+$\omega_{1}\times\{1\}$. Their fibres are empty off a countable set, so they are exactly the countable subsets
+of $\omega_{1}\times\{1\}$, and there is no largest one. This also follows from
+Corollary~\ref{cor:singletons}.
+\end{example}
+
+\begin{remark}[constraints on a counterexample]\label{rem:constraints}
+Suppose a lattice $\sigma$-class $\Delta$ fails property $\Phi$, with witness $(F,m)$, where $F$ is taken closed under complements. By the results above,
+$\Omega$ is infinite and $\Delta$ is not a $\sigma$-algebra; the members of $F$ on which $m$ equals $1$ are
+not contained in the union of two blocks; some block shares infinitely many members with other blocks; and some pair
+$A,B\in\Delta$ has a point of $A\cap B$ lying in no member of $\Delta$ inside $A\cap B$. In particular the
+mechanism of Example~\ref{ex:poset}, which uses singletons to force every $\sigma$-additive measure to a
+point, cannot be used as it stands. Measures in $\Stsig(\Delta)$ that are not concentrated at a point must also be excluded
+on $F$. Such measures exist on $\sigma$-classes \cite{NavaraPtak1983} and already on $\sigma$-algebras, for
+instance the measure vanishing on the countable sets of the countable--cocountable algebra of $\omega_{1}$.
+\end{remark}
+
+\begin{remark}[unrefereed reductions]\label{rem:unrefereed}
+Working notes of the project contain further reductions that have hand proofs only and have not been
+independently refereed. The main one: if a lattice $\sigma$-class has at most countably many blocks, each
+countably generated, then property $\Phi$ is equivalent to an extension property that involves one further
+block at a time. These reductions are not relied on here.
+\end{remark}
+
+\section{Related work}
+
+\emph{Measures on $\sigma$-classes.} Gudder's survey \cite{Gudder1984} develops measure and integration on
+$\sigma$-classes. Navara and Pt\'ak \cite{NavaraPtak1983} study two-valued $\sigma$-additive measures there and
+give one that is not concentrated at a point: three sets of measure one with empty intersection. Binder and
+Navara \cite[Theorem~4]{BinderNavara1987} construct concrete $\sigma$-complete logics on which every
+$\sigma$-additive state is carried by a countable set. Their theorem concerns $\sigma$-additive states only.
+
+\emph{Finite against countable additivity.} Dvure\v{c}enskij, Neubrunn and Pulmannov\'a
+\cite[\S4]{DNP1992} give sufficient conditions for a finitely additive state on a $\sigma$-class to be
+$\sigma$-additive. Property $\Phi$ asks for less: approximation on finite families by a possibly different
+measure. Navara \cite{Navara1992} constructs a $\sigma$-orthocomplete lattice logic with a regular finitely
+additive state that is not $\sigma$-additive. That logic is not set-representable, so it does not bear on
+Problem~\ref{prob:main} directly. Navara's survey \cite[\S\S17--18]{Navara2000}\unread\ treats the
+$\sigma$-additive theory of set-representable logics and lists a realisation problem for them as open.
+
+\emph{Presheaf formulations.} For von Neumann algebras without a summand of type $\mathrm{I}_2$, D\"oring
+\cite{Doering2009} identifies normal states
+with measures on the clopen subobjects of the spectral presheaf that are $\sigma$-additive in each context;
+see also \cite{HLS2009}. Countable additivity is there a condition inside each Boolean context. These results
+do not give a density statement for two-valued finitely additive measures.
+
+\emph{Extension from a $\sigma$-additive input.} The extension criterion of Derr and Williamson
+\cite[Theorem~D.6]{DerrWilliamson2023} for systems of sets closed under complement and disjoint union takes a
+$\sigma$-additive measure as its input, which is what property $\Phi$ asks one to produce.
+
+\emph{Status.} No statement equivalent to Problem~\ref{prob:main} and no answer to it was located in searches
+recorded up to October 2026. This is a bounded search and not a proof that the problem is new. The record
+lists as not yet read: L.~J.~Bunce and J.~Hamhalter, \emph{Jauch--Piron states and $\sigma$-additivity}, Rev.
+Math. Phys. \textbf{12} (2000), 767--777; and L.~J.~Bunce, M.~Navara, P.~Pt\'ak and J.~D.~M.~Wright,
+\emph{Quantum logics with Jauch--Piron states}, Quart. J. Math. Oxford \textbf{36} (1985), 261--271. The
+monographs of Pt\'ak--Pulmannov\'a (1991) and Dvure\v{c}enskij--Pulmannov\'a (2000) have not been searched
+systematically for this question. An answer could be in print there.
+Conjecture~\ref{conj:main} is the project's and is not taken from the literature.
+
+\section{Verification}\label{sec:verification}
+
+Statements marked \mc\ are machine-checked in Lean~4 with Mathlib, in the project's formalisation. The
+modules and theorem names are as follows.
+\begin{flushleft}\small
+\hspace*{\parindent}\emph{Modules:} \texttt{ConcreteOMLBlocks}, \texttt{ConcreteOMLPatterns}, \texttt{BoundaryDescent}.\\[2pt]
+\hspace*{\parindent}\emph{Theorems:} \texttt{isClosed\_stFA}, \texttt{isCompact\_stFA}, \texttt{phi\_iff\_dense}, \texttt{phi\_iff\_phiCluster},\\
+\hspace*{\parindent}\texttt{isSigmaOn\_of\_finite}, \texttt{two\_block\_rescue}, \texttt{finite\_interface\_quarantine},\\
+\hspace*{\parindent}\texttt{compat\_of\_locally\_resolved}, \texttt{interClosed\_of\_singletons}.
+\end{flushleft}
+\noindent Each depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The modules were rebuilt on 21 November 2026 at commit
+\texttt{8c963a7}. The formalisation states two-valued measures in an equivalent Boolean-valued form and
+quantifies $\Phi$ over finite families closed under complement, which is equivalent. The negation of
+Conjecture~\ref{conj:main} is the named proposition \texttt{PsiOML}, which is nowhere assumed.
+
+Proposition~\ref{prop:boolean}, Lemma~\ref{lem:squeeze} and Example~\ref{ex:poset} are proved in full above.
+Example~\ref{ex:poset} was checked independently on 27 October 2026. A larger $\sigma$-class of the same kind
+is machine-checked to fail property $\Phi$ (\texttt{psi\_ZFC}; its receipts were last re-run on 27 October 2026).
+
+The sources \cite{BinderNavara1987,DNP1992,Gudder1984,Navara1992,NavaraPtak1983} were read in full in the
+course of the project, between June and October 2026, and \cite{Doering2009,HLS2009,DerrWilliamson2023} at
+the level of the results cited. They were not re-read for this note. The source marked \unread\ was read by a
+literature pass only.
+
+\begin{thebibliography}{DNP92}
+\bibitem[BN87]{BinderNavara1987} J.~Binder and M.~Navara, \emph{Quantum logics with lattice state spaces},
+Proc. Amer. Math. Soc. \textbf{100} (1987), 688--693.
+\bibitem[DW23]{DerrWilliamson2023} R.~Derr and R.~C.~Williamson, \emph{Systems of precision: coherent
+probabilities on pre-Dynkin-systems and coherent previsions on linear subspaces}, arXiv:2302.03522, 2023.
+\bibitem[DNP92]{DNP1992} A.~Dvure\v{c}enskij, T.~Neubrunn and S.~Pulmannov\'a, \emph{Regular states and
+countable additivity on quantum logics}, Proc. Amer. Math. Soc. \textbf{114} (1992), 931--938.
+\bibitem[D\"o09]{Doering2009} A.~D\"oring, \emph{Quantum states and measures on the spectral presheaf},
+Adv. Sci. Lett. \textbf{2} (2009), 291--301; arXiv:0809.4847.
+\bibitem[Gu84]{Gudder1984} S.~P.~Gudder, \emph{An extension of classical measure theory}, SIAM Rev.
+\textbf{26} (1984), 71--89.
+\bibitem[HLS09]{HLS2009} C.~Heunen, N.~P.~Landsman and B.~Spitters, \emph{A topos for algebraic quantum
+theory}, Comm. Math. Phys. \textbf{291} (2009), 63--110.
+\bibitem[Na92]{Navara1992} M.~Navara, \emph{Regularity and $\sigma$-additivity of states on quantum logics},
+Proc. Amer. Math. Soc. \textbf{115} (1992), 427--429.
+\bibitem[Na00]{Navara2000} M.~Navara, \emph{State spaces of orthomodular structures}, Rend. Istit. Mat. Univ.
+Trieste \textbf{31}, suppl.~1 (2000), 143--201.
+\bibitem[NP83]{NavaraPtak1983} M.~Navara and P.~Pt\'ak, \emph{Two-valued measures on $\sigma$-classes},
+\v{C}asopis P\v{e}st. Mat. \textbf{108} (1983), 225--229.
+\bibitem[Ul30]{Ulam1930} S.~Ulam, \emph{Zur Masstheorie in der allgemeinen Mengenlehre}, Fund. Math.
+\textbf{16} (1930), 140--150.
+\end{thebibliography}
+\end{document}

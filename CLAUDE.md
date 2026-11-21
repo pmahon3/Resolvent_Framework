@@ -1,5 +1,12 @@
 # Claude Code Instructions for This Repository
 
+**Full wording of every rule below: `notes/programme/WORKFLOW.md`** (moved verbatim 2026-11-20). This file is the
+summary loaded every session. Before running an audit, a reversal check or propagation, a prior-art pass, a
+write-up for others, starting a seed or exiting an open question (pipeline, sharpen guardrail), evaluating
+contribution types, adopting a symbol, or locating directories (§ Repository structure), read **only the governing
+section**: `grep -n '^## \|^### \|^- \*\*' notes/programme/WORKFLOW.md`,
+then Read that range with offset/limit. Never Read the whole file (29 KB) for one rule.
+
 ## Who the user is
 
 Independent mathematician/researcher. Deeply familiar with Lean 4,
@@ -8,388 +15,110 @@ embeddings, OML theory. Philosophy undergrad + three years math
 undergrad. Working outside academia. No advisor — uses LLM to
 partially fill that gap.
 
-## The why (read first; added 2026-10-17)
+## The why (WORKFLOW.md § The why)
 
-**`WHY.md` is the compass the mathematics answers to.** The question it holds: *when do local
-views, each correct as far as it goes, add up to one world, and what do they say when they
-don't?* Practically, what lights the fire is **ecology and anarchism**: how order arises from
-local relations with no centre holding it together. The user wants the work to resurface in the
-world, not to stay in an ivory tower. It is not mathematical content, but it guides every agent.
+`WHY.md` is the compass: *when do local views, each correct as far as it goes, add up to one world, and what do they
+say when they don't?* The fire is ecology and anarchism: order from local relations with no centre.
+- At every checkpoint, say how the result bears on the question through WHY.md's four questions (loop? unaskable
+  joint question? hidden idealisation? circle, or composition?).
+- When a result refines WHY.md, append a dated entry to `WHY_SIDECAR.md`. Never rewrite WHY.md's body.
+- Protect the user's own seeing: pictures and concrete cases, not machine output. No puzzles or exercises for the
+  user; work examples out plainly.
+- Human pace: at most one new thread per checkpoint. If the user is lost, stop, orient in plain words, offer a
+  choice including "pause".
+- Honest distance: practical bridges only as lenses, with the gap stated. Never overclaim.
+- **Vocabulary:** a window is a **query** (neutral about any reality behind it; "measurement" is only the physics
+  translation); a query is a *context* (a jointly answerable set of questions). The board is "the questions you can
+  ask" in prose, the **carrier** in formal text. Glossary `theory_shape.md` §3, §3a.
+- **Established terms first** (`notes/programme/TERMINOLOGY_CROSSWALK.md`): *not antibalanced* (not "frustrated"),
+  *cause arity / factor width* (not "reach"; `lem:reach` keeps its name), *method (batch) effect*, *trek-rule
+  closure*, *closure phase*, *globally glued / amalgamable* (not "flat"), *irreducible* (not "centre-free" for OMLs),
+  *tensor product of ultrafilters*. A window ultrafilter is a *coupling* (*amalgamation*; model theory *2-type*); cite
+  the box identity as *Kellerer's criterion*; carrier = all 0/1 span vectors is *closed* (Ovchinnikov). Never call
+  carrier sets "additive sets"; never write "entangled" for K-related values.
+- **Notation (crosswalk §A″):** scenario G(n), shape then sizes, standard graph names, never glyphs (K₃(3,4,4), K₄(2),
+  C₄(2), K₃(ℕ); K₄⁻ = diamond); Ω(S), V₀₁(S), D(S), Irr(S), St(S) (Stone-type space of two-valued patterns), Pr(S).
+  Gloss the rest at first use. Before adopting a symbol, check its meaning next door and never repurpose one; record
+  choices in §A″. Symbols are **earned**: settled plain-words definition with an example; used in ≥2 banked results (or 3
+  statements) that it shortens; neighbour check done; survived one independent check or one change of example. Until
+  then plain words, marked "provisional"; a symbol not earned after a few sessions is dropped. Lean names frozen.
+- **Reversals cost:** lead with them plainly and update every place that asserts the old claim.
 
-**Operational:**
-- **At every checkpoint, say how the result bears on the question.** Use WHY.md's four questions:
-  loop? unaskable joint question? hidden idealisation? circle, or composition?
-- **Keep the WHY sidecar (adopted 2026-11-06).** When a result refines, extends or tempers WHY.md, append a dated entry to
-  `WHY_SIDECAR.md` (claim; status owned/ours/lens; where it lives). Never rewrite WHY.md's body: it stays in the author's voice.
-- **Protect the user's own seeing.** The spark lives in pictures and concrete cases understood,
-  not in machine output. Don't bury the user in generated Lean or enumerations.
-  **Do not set puzzles or exercises for the user by default** (user, 2026-11-05): work the
-  example out in the conversation, plainly, and let the user step in if they want to.
-- **Go at a human pace.** At most one new thread per checkpoint. If the user says they are lost,
-  stop adding: orient in plain language, then offer a choice, including "pause".
-- **Honest distance.** Name practical bridges (ecology, commons, inference, data merging) only as
-  lenses and questions, with the gap to applicability stated. Never overclaim.
-- **Vocabulary.** In prose a window is a **query** (the repo's word; neutral about any reality
-  behind it), and "measurement" is the physics translation. The board is "**the questions you can
-  ask**" in prose and the **carrier** in formal text. Glossary: `theory_shape.md` §3 and §3a. Avoid
-  private jargon like "board" without saying what it is. A query is a *context* (a jointly answerable
-  set of questions); "measurement" is only a loose translation.
-- **Established terms first (crosswalk 2026-11-07).** `notes/programme/TERMINOLOGY_CROSSWALK.md` maps
-  internal words to community names and owners. In new text use: *not antibalanced* (not "frustrated"),
-  *cause arity / factor width* (not a centre's "reach"; `lem:reach` keeps its name), *method (batch) effect*,
-  *trek-rule closure*, *closure phase*, *globally glued / amalgamable* (not "flat"), *irreducible* (not
-  "centre-free" for OMLs), *tensor product of ultrafilters*. **Added 2026-11-12 (crosswalk §A′):** a window ultrafilter is a *coupling* (set theory: *amalgamation* of two ultrafilters; model theory: *2-type*); cite the box identity as *Kellerer's criterion*; "carrier = all 0/1 span vectors" is *closed* (Ovchinnikov); never call carrier sets "additive sets" (taken) and never write "entangled" for K-related values. **Notation (2026-11-13, crosswalk §A″):** write a scenario as G(n), shape then sizes, shapes by standard graph names and never glyphs (K₃(3,4,4), K₄(2), C₄(2), K₃(ℕ); K₄⁻ = diamond), with Ω(S), V₀₁(S) (adds up), D(S) (can be built), Irr(S), St(S) (two-valued patterns: the Stone-type space, conventional meaning kept), Pr(S) (all patterns, probabilities included). Gloss the rest at first use. Lean names stay frozen.
-- **Notation: fit the neighbours, show the structure (user, 2026-11-13).** Choose symbols within the constraints of
-  neighbouring fields, and let them emphasise structural connections.
-  - Before adopting a symbol, check what it already means next door (logic, graph theory, statistics, quantum logic,
-    Stone duality). Keep a conventional meaning intact or pick another symbol; never silently repurpose one.
-  - Prefer established alphanumeric names to glyphs. Cases decided: shapes by graph names (K₃, C₄, K₄⁻), not triangle /
-    box / lozenge symbols (modal operators); St(S) reserved for the Stone-type space of two-valued patterns, Pr(S) for
-    all patterns; V₀₁ kept from earlier notes.
-  - A good symbol makes a structural link visible (St recalls Stone duality; K_m, C_L recall chordality). If a
-    notation hides a connection a neighbouring field would see, change the notation.
-  - Record every choice in `notes/programme/TERMINOLOGY_CROSSWALK.md` §A″ with its reason.
-- **Notation is earned (user, 2026-11-13).** A symbol should emerge from a well-formed exposition, not precede it.
-  Until the thresholds are met, use plain words, and mark any shorthand "provisional" (working files and chat only).
-  A symbol is **established** (enters the crosswalk as such, may be used in notes for others) only when all hold:
-  1. the object has a settled definition, stated first in plain words with one worked example;
-  2. it occurs in at least two banked results (or three statements) that become shorter or clearer with the symbol;
-  3. the neighbour check is done (rule above);
-  4. the definition has survived at least one independent check or one change of example without being revised.
-  Same spirit as "Name things last". A symbol that has not earned its place after a few sessions is dropped.
-- **Reversals cost.** When a result overturns something recently framed as central, lead with
-  that, plainly, and update every place that asserts it.
+## The aim (WORKFLOW.md § The aim)
 
-## The aim: build new mathematical theory (adopted 2026-10-16)
+Build **new mathematical theory** (definitions, invariants, structure theorems). Problems are probes at seams between
+existing theories. Proofs are raw data for theory; ask whether the bottleneck is one more proof or understanding the
+proofs already in hand. Credit ideas machine output reuses. Publication is not a goal.
 
-The programme builds **new mathematical theory**: definitions, invariants and
-structure theorems. **Problems are probes placed at seams between existing
-theories.** They locate where theory is missing, and solving them is a means, not
-the end. This theory-first orientation replaces the earlier problem-first one.
-**Proof is raw data for theory building** (user, 2026-10-16). A proof's value lies
-in what it reveals about structure: which objects matter, which invariant is
-working, where a theory is missing. Proofs are not the product.
+## Current state (WORKFLOW.md § Current state)
 
-The refined source the user points to is 3Blue1Brown, "There's never been a better
-time to go into math" (2026-10-16). Its frame:
-- The research stack is: proving theorems → choosing what is worth asking
-  (conjectures, taste) → **theory building** (Descartes' coordinates, Galois'
-  groups, Grothendieck's rising sea). Then come applications and *motivated*
-  exposition.
-- "Good mathematicians prove theorems, great ones make conjectures, the greatest
-  write definitions."
-- Proof was long the proxy for understanding. It is now losing that role and
-  becoming raw data, "like numerical calculation" or more digits of π.
+**Authoritative: `notes/programme/program_overview.md`** (its latest dated addendum wins). Zoom-out:
+`notes/taxonomies_index.json` (load FIRST). Theory in construction: pointless coherence on glued carriers
+(`notes/open_questions/cyclic_marginal/glued_carriers_taxonomy.json`). Stance: **answers first** (questions and states
+primitive; points derived; only Ω assumed, as scaffold). Seam: cycle × infinity. Several earlier headline claims are
+REVERSED or OWNED (Ψ = routine, not dissemination-ready; Paper II parked; Paper I parked, diagnosis corrected;
+finite-triangle classification OWNED by Sullivant 2006; fixed-L winding = prior art, Kharoof–Ipek–Okay 2024; triangle
+carrier finitary, D₃ = D_fin, Lean-checked, not claimed): check WORKFLOW.md § Current state and the `*_REVERSAL_CHECK.md` files before asserting any status.
+`frontier_map.md` and `shovel_plan.md` are stale (August 2026).
 
-**Operational consequences:**
-- Treat LLM and Lean proofs as data. Read them for the *elements of simplicity*
-  that recur, and weave those into definitions and theory.
-- At each step ask: **is the bottleneck one more proof, or my understanding of
-  the proofs I already have?** Often the right move is to close the laptop and
-  rebuild the understanding by hand.
-- Use proof machines like the answer key at the back of a textbook: available,
-  but do the problem yourself first.
-- Credit ideas that machine output reuses. This is the prior-art discipline.
-- Explanation is part of the work: a theory is not a list of definitions but a
-  motivated case for why these are the right structures.
-Publication is not a goal. Papers may be shared eventually.
+## Research workflow (WORKFLOW.md § The research workflow: theory first (FOLLOW THIS))
 
-## Current state of the programme
+Unit of work = a theory-shaped collection (`notes/TAXONOMY_SCHEMA.md`). Steps: locate the seam (owned regions first,
+hostile cross-field) → sketch the theory as conjectures → pre-register discriminating probes as gates → run → bank
+(Lean or ⟦HAND⟧, with `uses`/`scope`; never auto-propagate a fired gate) → prior-art gate before claiming → Lean for
+novel items → note. Theory items are measured against Types 3/4; isolated problems go through the seed pipeline.
 
-**Authoritative state doc: `notes/programme/program_overview.md`.** Its
-2026-10-16 addendum wins over anything older. `frontier_map.md` and
-`shovel_plan.md` are stale (August 2026).
+Key rules (one line each; full text in WORKFLOW.md):
+- Theory first. Audit before drafting. Declare types before auditing. Don't formalize known results (`axiom` + cite).
+  Name things last. Park and sharpen honestly (both guardrail conditions).
+- Verify LLM proofs independently (Lean or manual).
+- Principled method before ad-hoc fix: find and read the established method, cross-field, first; an invented fix must
+  name the method checked and why it doesn't apply.
+- **Compute, explain, relocate:** check forcedness and non-degenerate sizes and write a prior before a probe; explain by
+  hand after (if a short hand argument explains it, say so and withdraw it as evidence for the general case); relocate
+  to the smallest unexplained case.
+- **Horizon:** declare a batch; open no new shapes while it runs (write tempting ones down). Step back at the first of:
+  batch done, ~5 cranks, a reversal or map-redrawing result, three machine-only results, the user lost or asking.
+  Orient in plain words: (1) what we now believe, ≤5 sentences; (2) bearing via WHY.md's four questions; (3) pull
+  check: does each open item serve the fire, or is it just the machine's next step? (4) choose: continue, turn another
+  dial, own-words pass, or pause. An owed own-words pass comes before building more on top.
+- **Verify reversals before propagating** (fresh hostile agent → `*_REVERSAL_CHECK.md`; only when CONFIRMED, propagate from a fresh
+  agent's manual inventory, not `tools/cascade.py`; update CLAUDE.md, `notes/programme/WORKFLOW.md` § Current state,
+  `program_overview.md` addendum, taxonomy + index row, banners, dependents, memory; never edit paper text, use
+  `KNOWN_ISSUES.md`).
+- **Search the shelf before the web** and before calling anything a new lead: `SHELF_INDEX.json`
+  (`notes/literature_review/literature/`) and every `*_taxonomy.json` `owned_regions`, then the read-trail
+  (`*_byhand_read.md`, `*_SOURCE_CHECK_*.md`, `czech_school_prior_art_*.md`). Every PDF shelved gets an index entry in the same commit.
+- Library: SFU proxy via Claude in Chrome; never enter credentials, spoof a UA, or solve a CAPTCHA.
+- Prior-art gate before claiming any item: hostile and cross-field; never exclude a field as "already known". A
+  correct, machine-checked statement can still be a gate the programme already applies informally.
 
-**Theory in construction: pointless coherence on glued carriers.** It concerns
-finitely additive two-valued states on carriers glued from window events, and
-which window-graph shape lets them be pointless.
-- Load `notes/open_questions/cyclic_marginal/glued_carriers_taxonomy.json` (the
-  first theory-shaped collection).
-- Read `notes/open_questions/cyclic_marginal/order_without_a_centre.pdf` (the
-  current note: Part I theory, Part II lived; §9 "Three kinds of twist"), and
-  `definitions_draft.md` §16–22 for the latest results. The older
-  `pointless_coherence.pdf` opens with the window puzzle.
-- State (2026-10-21): the finite triangle is classified. It hides
-  a probabilistic twist iff not compressed (sorted r₂≥4, r₃≥3). **2026-10-26 audit: this
-  equivalence is OWNED (Sullivant 2006 Thm 2.4(2) + Prop 5.8, plus Farkas); surviving kernel =
-  carrier contains all 0/1 span vectors at compressed sizes** (`hidden_failure/AUDIT_PHASE2.md`). **2026-11-10: holds at every finite size** (always closed, positive iff compressed; Lean core `box_iff_mem_of_finDet` + short hand identification, exact at 3×4×4; prior art weak pass; not claimed; `views_across_records/TRIANGLE_CONSEQUENCES_CHECK.md` C2). The yes/no
-  pointless side needs infinity (Lean).
-- **2026-11-10 (reversal of the open "triangle gate"): the triangle carrier is finitary.** D₃ = D_fin: every carrier
-  set is three window events ⊔ one finite-grid pattern, so the window family determines the state. Evidence: hand proof, two independent checks; **fully machine-checked** the same day (`TriangleFinitary.lean`: `mem_dfin`, `state_ext`, `normal_form`, no `sorry`; alphabet ℕ); prior art: one weak scout pass, nearest sources unread; not claimed.
-  Record: `notes/open_questions/views_across_records/TRIANGLE_D3_DFIN_REVERSAL_CHECK.md`. Pointless states on the triangle still exist (Lean).
-- The seam: cycle × infinity.
-- **Stance: answers first.** Questions and states (consistent answer patterns) are
-  primitive. Points and ideal points are derived, earned or not. Only the
-  possibility space Ω is assumed, as scaffold, not ontology. Keep every
-  construction, puzzle and Lean definition consistent with this.
+## Skills and agents (WORKFLOW.md § Skill, § Custom agents)
 
-**Cycle side (former flagship, `papers/reconstruction/`).**
-- The fixed-length winding criterion is prior art (Kharoof–Ipek–Okay 2024), so it
-  is cited, not claimed.
-- The open core is the reach lemma.
-- Detail: `notes/open_questions/cyclic_marginal/cyclic_marginal_scoping.md`.
+`/audit pure|applied|both|full [target]`, v2.1 (programme bar + referee estimate). It has
+`disable-model-invocation: true`: run it as an opus Agent given the skill text. Tracked copy:
+`notes/programme/audit_benchmark/AUDIT_SKILL_tracked_copy.md` (keep identical). Agents in `.claude/agents/`:
+literature-scout, devils-advocate, thesis-advisor, editorial-pass, lean-reviewer, repo-hygiene (if unavailable, run
+general-purpose with the agent file's text). Run repo-hygiene periodically (after reorganizations, before many-file commits).
 
-**Infinity side (σ-essential, `papers/sigma_essential/`).**
-- The ZFC witness is machine-checked, BUT (reversal 2026-10-27, confirmed): the Lean `Psi` statement
-  is a routine consequence of Binder–Navara + a 4-point fibre; only the essentially-irreducible form is
-  UNCLEAR; measurable-cardinal remarks false; not dissemination-ready
-  (`papers/sigma_essential/SIGMA_ESSENTIAL_REVERSAL_CHECK.md`).
-- A countable witness on every ring L ≥ 4 is Lean-checked; no owner found after
-  four passes (entry-level NOVEL 2026-10-27); not in the paper. **Active lead:** branch
-  `countable-ring-witness`, seed `notes/open_questions/cyclic_marginal/countable_ring_witness/SEED.md`
-  (Gate 1: does the cheap Binder–Navara route go countable?).
-- The OML/lattice and Φ forms are open.
+## Memory hygiene (WORKFLOW.md § Memory hygiene)
 
-**Other papers.** Paper I is parked (diagnosis corrected 2026-10-27). Paper II was "the survivor" until
-2026-10-27: REVERSED, now PARKED (PR_dual = Jauch–Piron representability renamed; three central claims
-false; `papers/paper_ii/PAPER_II_REVERSAL_CHECK.md`).
-`papers/spine/` is reference-only.
+`MEMORY.md` entry = one line, ~200 chars: title + current-status hook + pointer. Never a session log. Session detail
+goes in the topic file as a dated block; update the hook in place, keeping actionable specifics (citation gap,
+file/line, open sub-question). Before trimming an index line, verify the topic file holds the detail. Topic files
+cap ~40 KB; collapsing old sessions discards trail detail, so ask first. When MEMORY.md nears its limit, collapse
+the longest lines (`awk '{print length": "NR}' MEMORY.md | sort -rn`).
 
-Zoom-out navigation: `notes/taxonomies_index.json` (load FIRST).
+## Compute constraints (WORKFLOW.md § Compute constraints)
 
-## The research workflow: theory first (FOLLOW THIS)
+Laptop; kernel panic 2026-10-17. Estimate memory first (dense m×n float64 = 8mn bytes); cap a job at ~2 GB; no full
+SVD/`null_space` on tall matrices; one heavy job at a time; grow sizes one step at a time; use `ulimit -v` or a
+timeout. A Lean compile peaks at 2.2–3.8 GB: one at a time. Long runs go to the tower, after asking.
 
-**The unit of work is a theory-shaped collection**, a taxonomy with objects,
-theorems, conjectures, probes, examples and owned regions. See
-`notes/TAXONOMY_SCHEMA.md` § Theory-shaped collections.
+## Lean and tools
 
-1. **Locate the seam.** Find where existing theories each own part of a region
-   and none covers the joint.
-   - Map what is owned first: hostile, cross-field prior art.
-   - Record it as `owned_regions` with `owned_by`.
-   - A framing that turns out to be owned is useful: it says where the seam is
-     *not*.
-2. **Sketch the theory.** State the objects, the candidate invariants, and the
-   target structure theorem, all as conjectures in the collection.
-3. **Choose probes.** Pick small, sharp cases that *discriminate* between
-   conjectures. Pre-register each as a gate (outcomes → affected conjecture ids)
-   before running it.
-4. **Run probes.** Use oracles and computation, and hand proofs (flagged
-   ⟦HAND⟧).
-   - Follow **compute, explain, relocate** (Key rules): forcedness check first, hand explanation after, then move
-     the question to the smallest unexplained case.
-   - Check every puzzle or example claim against the instantiated mathematics,
-     and record `scope`.
-5. **Bank theory items.**
-   - Theorems: Lean or ⟦hand⟧, with `uses` and `scope`.
-   - Fire gates, dated, and update the conjectures.
-   - Never auto-propagate a fired gate.
-6. **Prior-art gate before *claiming* any item.** Run it hostile and
-   cross-field, and never exclude a field as "already known".
-7. **Formalize** novel items in Lean (ground truth).
-8. **Write** a note once the theory has a shape: puzzle first, then mathematics.
-   Papers are optional.
-
-**Evaluation.**
-- Theory items are measured against **Type 3** (method transfer) and **Type 4**
-  (three new statements + one non-trivial result).
-- Probes need no type.
-- The full 7-type audit applies when a piece of work is written up for others.
-- See `notes/programme/contribution_evaluation.md`.
-
-### Subordinate: isolated problems (the former default pipeline)
-
-A question not yet attached to any theory goes through the seed pipeline:
-1. seed note in `notes/unsorted/` declaring its claimed contribution type(s) and
-   bar;
-2. `/audit full` (Phase 2 gate);
-3. problem statement;
-4. mathematical work;
-5. Lean (novel results only);
-6. draft;
-7. second audit;
-8. complete or park.
-
-**Open questions** in `notes/open_questions/` stay dormant until new input, then
-exit by promote / sharpen / kill.
-- **Sharpen guardrail:** only when a standing check actually flipped and a
-  concrete witness keeps the question live. Otherwise it is a kill.
-- A seed or open question that turns out to probe a seam **moves into the
-  theory's collection** as a probe or conjecture (re-parent by `id`).
-
-### Contribution types (see `notes/programme/contribution_evaluation.md`):
-
-Seeds are evaluated against 7 types, each with its own bar:
-1. New theorem — is it known?
-2. New proof — new technique, unexpected connection, or major simplification?
-3. Unifying framework — does it enable method transfer (not just analogy)?
-4. Vocabulary — three-statements test (3 new statements + 1 non-trivial result)
-5. Impossibility — closes off an active direction or sharpens non-trivially?
-6. Exposition/translation — named audience, inaccessible literature, non-trivial work?
-7. Methodology — demonstrated advantage, sharp regimes, reproducible?
-
-Broader lens, not broader standard. Each type has a concrete bar.
-
-### Key rules:
-
-- **Theory first.** Ask what a result says about the theory and which seam it
-  probes before asking whether it is novel. Problems are probes.
-
-- **Audit before you draft.** Never draft LaTeX for unaudited claims.
-- **Declare types before you audit.** Seeds must commit to claimed
-  contribution types; the audit evaluates each type's bar. (Applies to seeds and
-  to write-ups for others; theory items use Types 3/4.)
-- **Don't formalize known results.** Use `axiom` with citation.
-- **Name things last.** Don't name until you've checked the literature.
-- **Park honestly.** If no type's bar is cleared, stop. Don't rescue
-  with framing or by switching to a more permissive type.
-- **Sharpen honestly.** Refining an open question is not a way to keep
-  a dead one alive. Both guardrail conditions must hold (see lifecycle).
-- **Verify LLM proofs independently.** Lean or manual check only.
-- **Principled method before ad-hoc fix (adopted 2026-11-05).** For any methodological problem (inference, calibration,
-  estimation, testing at a boundary, multiple testing, resampling under dependence), first search the literature,
-  cross-field, for the established method and read it. Only then design. Invented fixes are a last resort, and must say
-  which established method was checked and why it doesn't apply. (Origin: ad-hoc calibrations of the V_G test failed
-  twice; the problem was textbook non-differentiable-functional / moment-inequality inference, Fang–Santos and Andrews–Soares.)
-- **Compute, explain, relocate (adopted 2026-11-13).** A probe is a three-beat cycle, and all three beats are the work:
-  1. *Before running:* check the probe can discriminate. Grep the Lean lemmas and the notes for a result that
-     forces the outcome; check the test sizes are not degenerate (the object of interest needs room: a 3×3×3 grid
-     cannot coarsen a cyclic order; a grid with a two-valued coordinate is the easy case); write down a prior guess.
-  2. *After running:* before counting the result as evidence, try to explain it by hand. If a short argument explains
-     it, the computation only covered the easy region. Say so plainly and withdraw it as evidence for the general case.
-  3. *Relocate:* restate the open question as the smallest case the hand argument does not reach, and aim the next
-     probe there.
-  This is the healthy route, not a failure: the hand work is what locates the real question. (Origin: three gates in a
-  row were forced in advance: P-stack 2026-11-07 by `box_of_mem`; the factoring gate 2026-11-10 by grid size; the
-  four-quantities gate 2026-11-13 because every size run had a two-valued coordinate.)
-- **Horizon: step back and orient (adopted 2026-11-13).** Crank-turning runs in bounded batches. Declare the batch
-  before starting it; while it runs, open no new shapes or questions (write tempting ones down for the step-back).
-  Step back at the FIRST of:
-  - the declared batch is complete;
-  - about five cranks since the last orientation;
-  - a reversal, or a result that redraws the map;
-  - three results in a row that came from the machine with no hand understanding on the user's side;
-  - the user says they are lost, or simply wants to.
-  **Orienting** is short and in plain words: (1) what we now believe, in five sentences or fewer; (2) bearing on the
-  question, through WHY.md's four questions; (3) a *pull check*: for each open item, does it serve what lights the
-  fire, or is it merely the next thing the machine can do? (4) choose: continue this dial, turn another, do the
-  own-words pass, or pause. An owed own-words pass is taken up at the step-back before more is built on top.
-- **Verify reversals before propagating them (adopted 2026-10-27).** When an audit
-  overturns a recorded verdict, first run an independent check (a fresh agent,
-  hostile to both sides, quoting the exact statements) and write it to
-  `*_REVERSAL_CHECK.md`. Only when it is CONFIRMED, update every place that asserts
-  the old verdict: CLAUDE.md, the dated addendum in `program_overview.md`, the
-  collection taxonomy and `taxonomies_index.json` row, a banner on the old verdict
-  file, dependent docs (grep for the claims themselves, not just the label), and
-  memory. Never edit the paper text itself for a reversal; list fixes in
-  `KNOWN_ISSUES.md`.
-  **Propagation step (adopted 2026-11-04):** the list of places to update comes from a
-  fresh agent's manual inventory (file:line, MUST-UPDATE / SHOULD-NOTE / MENTION-ONLY,
-  searching synonyms and the mathematics, not only labels). `tools/cascade.py impact`
-  is NOT the authority: tested twice out-of-sample, it equals a label grep unless edges
-  are declared (`notes/programme/decision_graph_TEST.md`). Keep
-  `notes/programme/decision_graph.json` only for foundational definitions and strategic
-  decisions whose dependents are implicit, and run `tools/cascade.py check` as a lint
-  (justification cycles, dangling ids).
-- **Library access.** The user's SFU library session works in the browser
-  (Claude in Chrome): proxy hosts such as `link-springer-com.proxy.lib.sfu.ca`,
-  `onlinelibrary-wiley-com.proxy.lib.sfu.ca`; AMS back issues are free. Save PDFs
-  through the browser, then shelve and index them. Never enter credentials, never
-  spoof a user agent, never complete a CAPTCHA (ScienceDirect shows one: ask the
-  user to download).
-- **Search the shelf before the web.** `notes/literature_review/literature/`
-  holds the PDF library. Its tracked index is
-  `notes/literature_review/literature/SHELF_INDEX.json` (citation, what it
-  proves, read level, programme links, by-question map). Grep **that index and
-  every `*_taxonomy.json` (`owned_regions`)** FIRST for any author or result,
-  then the read-trail in `*_byhand_read.md`, `*_SOURCE_CHECK_*.md` and
-  `czech_school_prior_art_*.md`. Do this before a web search, and before calling
-  anything a new lead. Every PDF saved to the shelf gets an index entry in the
-  same commit. On 2026-10-20 Dravecký–Šipoš Ex. 6 and the Gudder additivity
-  region were "rediscovered" although both were already in the taxonomy. On 2026-08-31 two papers were announced as unread leads that were both
-  already in the library with primary-source verdicts recorded.
-- **Check prior art before calling a result a contribution.** A statement can be
-  correct, machine-checked, and still be a gate the programme already applies
-  informally. `czech_school_prior_art_sigma_essential.md` and the bounds hub
-  record which regimes are already known-excluded.
-
-## Skill: `/audit` (`.claude/skills/audit/`)
-
-Research audit with mode argument. Gates the pipeline at Phase 2
-and Phase 7. Evaluates theorem novelty, applied utility, and/or
-contribution type bars.
-
-| Invocation | What it does |
-|------------|-------------|
-| `/audit pure [target]` | Skeptical novelty audit (hostile referee) |
-| `/audit applied [target]` | Applied utility assessment (practitioner test) |
-| `/audit both [target]` | Pure + applied, cross-referenced |
-| `/audit full [target]` | All contribution types evaluated against per-type bars |
-
-The skill runs in a forked context (opus, with web search) so
-audit results don't flood the main conversation. It has
-`disable-model-invocation: true`: run it as an opus Agent given the skill text.
-
-**v2.1 (calibrated 2026-10-26/27 against community verdicts; live).** Every audit
-reports two things: the **programme bar** (unchanged, deliberately strict) and a
-**referee estimate** (ACCEPT-LIKELY / BORDERLINE / REJECT-LIKELY + venue class),
-which counts new theorems, better proofs within a field, frameworks that yield a
-new statement, and exposition that adds organisation or reach. Caps: novelty
-UNCLEAR ⇒ at most BORDERLINE; ACCEPT-LIKELY on a new theorem or proof needs the
-nearest prior work read beyond abstract; an uncredited owner in print ⇒
-REJECT-LIKELY. A BORDERLINE produced only by a cap means "read the named source
-first", not "weak". Taxonomy entries get the entry-level mode (pure + Types 3/4,
-no referee estimate; NOVEL needs the nearest neighbour read past abstract).
-`.claude/` is gitignored: the tracked copy of the skill is
-`notes/programme/audit_benchmark/AUDIT_SKILL_tracked_copy.md` (keep them identical).
-Calibration data and method: `notes/programme/audit_benchmark/` (blind sandboxes,
-"as-of" submission dates, dev/test split; results in
-`calibration_v2_2026-10-26/RESULTS.md`).
-
-## Custom agents (`.claude/agents/`)
-
-Six specialized agents for non-audit advisory and review:
-
-| Agent | Role | When |
-|-------|------|------|
-| `literature-scout` | "Find everything under every name." | Phase 2, ad hoc |
-| `devils-advocate` | "Argue against this before I commit." | Phase 2/4 gates |
-| `thesis-advisor` | "Persist or pivot? Right problem?" | Any checkpoint |
-| `editorial-pass` | "Apply the 16 editorial rules." | Phase 6 |
-| `lean-reviewer` | "Debug Lean, find Mathlib APIs." | Phase 5 |
-| `repo-hygiene` | "Orphans, stale refs, structural issues." | Periodic / after reorg |
-
-Each agent has its own system prompt with detailed instructions. If a custom
-agent type is not available in a session, run a `general-purpose` agent with the
-role brief (and the agent file's text) instead.
-
-Run `repo-hygiene` periodically (after major reorganizations,
-before commits that touch many files, or when the repo feels
-cluttered) to catch orphaned files, stale cross-references,
-and structural drift.
-
-## Memory hygiene (the auto-memory at `~/.claude/.../memory/`)
-
-The memory dir has a **hot path** (`MEMORY.md`, loaded into context
-every session) and a **cold path** (topic files, loaded on demand).
-Keep the hot path tiny; let the cold path hold detail. The failure
-mode to prevent: appending a session log to the `MEMORY.md` index
-line each session — paid on every startup, forever.
-
-**Rules:**
-- **`MEMORY.md` entry = one line: title + one-sentence current-status
-  hook + pointer.** Hard target ~200 chars (the flagship active-thread
-  entry may run ~400). NEVER a per-session log, NEVER a proof, NEVER a
-  paragraph. If you're tempted, the content goes in the topic file.
-- **Per-session detail lives ONLY in the topic file**, appended as a
-  dated block. The index entry's hook gets *updated in place* to the
-  new current status — it does not grow.
-- **Preserve actionable specifics in the hook** (a citation gap, a
-  file/line to fix, an open sub-question) — those are easy to lose and
-  cheap to keep. Drop re-derivable narrative.
-- **Topic-file cap ~40 KB.** Past that, `Read` truncates (~25 K tokens)
-  and the file stops being usable whole. When a running log exceeds it,
-  collapse the *oldest* sessions into a short "settled facts" summary
-  at the top and keep recent sessions verbatim — ask first, since this
-  discards reasoning-trail detail.
-- **Before trimming index prose, verify the pointed-to file holds the
-  detail** (it usually duplicates the index — then trimming loses
-  nothing). Update the topic file's frontmatter `description` when the
-  thread's status changes, so recall still matches.
-- **Periodic check:** when `MEMORY.md` nears its size limit, scan for
-  the longest lines (`awk '{print length": "NR}' MEMORY.md | sort -rn`)
-  and collapse the offenders — they are almost always leaked session
-  logs.
+Zero-sorry Lean is ground truth for novel results; never skip it for novel results. LLM: search, drafting,
+editorial, Lean debugging. Human: architecture, strategy, judgment.
 
 ## Communication preferences
 
@@ -405,70 +134,3 @@ line each session — paid on every startup, forever.
 - One conceptual layer at a time.
 - Never push to remote without explicit request.
 - Use Edit for existing files, Write only for new files.
-
-## Tool stacking discipline
-
-- **LLM:** literature search, drafting, editorial, Lean debugging
-- **Lean:** ground truth for correctness
-- **Human:** mathematical architecture, proof strategy, judgment
-- Never skip the Lean step for novel results
-- Never trust an LLM proof without independent verification
-
-## Compute constraints (laptop; kernel panic 2026-10-17)
-
-The machine is a laptop with limited RAM and swap. On 2026-10-17 a memory blow-up
-caused a watchdog kernel panic: `scipy.linalg.null_space` on a 46,656-row matrix
-allocated about 17 GB for the full SVD, while other hunts were also running.
-- **Estimate memory before running.** Dense m×n float64 takes 8mn bytes. A full SVD
-  also allocates m×m. Cap any single job at about 2 GB.
-- **No full SVD or `null_space` on tall matrices.** Use sparse matrices
-  (`scipy.sparse`), exact rank over a prime field, or deduplicate the rows first.
-- **One heavy job at a time.** No parallel hunts locally. Long or many-process
-  runs go to the tower, after asking the user.
-- **Grow box or threshold sizes one step at a time**, checking the time and memory
-  of the previous step first. Stop at the smallest size that answers the question.
-- **Lean is the exception.** A Mathlib-importing Lean compile of
-  `TriangleCyclic.lean` peaks at 2.2–3.8 GB (measured 2026-10-17). That is expected: run
-  one compile at a time and nothing heavy alongside it.
-- **Use `ulimit -v` or a timeout** on exploratory scripts, so that runaway jobs die
-  instead of freezing the machine.
-
-## Lean as verification
-
-Zero-sorry Lean proofs are the ground truth for novel results.
-Prioritize closing sorrys on **novel** results. Classical
-infrastructure sorrys can remain honestly documented.
-
-## Repository structure
-
-```
-.claude/
-  agents/             ← 6 custom agents + 1 skill (/audit)
-  skills/             ← /audit (pure, applied, or both)
-
-papers/
-  reconstruction/     ← ACTIVE flagship (skeleton + notes/ hubs + oracles/)
-  sigma_essential/    ← Ψ witness paper (machine-checked; dissemination-ready)
-  spine/              ← Corpus-level umbrella (reference-only)
-  paper_i/            ← Synthesis (audited, parked)
-  paper_ii/           ← EA/PR/VDR vocabulary (PARKED 2026-10-27; was the survivor)
-  archive/            ← Withdrawn/canned/dead papers
-
-formalization/
-  QuerySystem/        ← Lean 4 / Mathlib
-
-notes/
-  taxonomies_index.json ← Zoom-out registry (load FIRST)
-  open_questions/     ← Precise, open, dormant (re-audit on new input)
-  covered_leads/      ← Known results + dead leads (reference)
-  unsorted/           ← Needs individual assessment (Tier 3)
-  knowledge_map/      ← Research control panel
-  reading_directions/ ← Guided reading with questions
-  literature_review/  ← LaTeX lit review + PDF library
-  conceptual_sketches/← Informal exploratory sketches
-  programme/          ← program_overview + frontier_map + shovel_plan
-  archive/            ← Dead ends and superseded
-
-archive/              ← Pre-programme material (articles, thesis,
-                        superseded drafts, phase 1–3 artifacts)
-```

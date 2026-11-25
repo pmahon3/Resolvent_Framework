@@ -140,8 +140,8 @@ which window-graph shape lets them be pointless.
 
 **Other papers.** Paper I is parked (diagnosis corrected 2026-10-27). Paper II was "the survivor" until
 2026-10-27: REVERSED, now PARKED (PR_dual = Jauch–Piron representability renamed; three central claims
-false; `papers/paper_ii/PAPER_II_REVERSAL_CHECK.md`).
-`papers/spine/` is reference-only.
+false; `~/Research/Philosophy/distributivity-and-realism/PAPER_II_REVERSAL_CHECK.md`).
+`~/Research/Philosophy/spine/` (moved out of this repository 2026-11-22) is reference-only.
 
 Zoom-out navigation: `notes/taxonomies_index.json` (load FIRST).
 
@@ -269,8 +269,8 @@ Broader lens, not broader standard. Each type has a concrete bar.
   the old verdict: CLAUDE.md, the dated addendum in `program_overview.md`, the
   collection taxonomy and `taxonomies_index.json` row, a banner on the old verdict
   file, dependent docs (grep for the claims themselves, not just the label), and
-  memory. Never edit the paper text itself for a reversal; list fixes in
-  `KNOWN_ISSUES.md`.
+  memory. (The clause "never edit the paper text itself for a reversal; list fixes in `KNOWN_ISSUES.md`" was dropped by
+  the user on 2026-11-22.)
   **Propagation step (adopted 2026-11-04):** the list of places to update comes from a
   fresh agent's manual inventory (file:line, MUST-UPDATE / SHOULD-NOTE / MENTION-ONLY,
   searching synonyms and the mathematics, not only labels). `tools/cascade.py impact`
@@ -301,7 +301,7 @@ Broader lens, not broader standard. Each type has a concrete bar.
   informally. `czech_school_prior_art_sigma_essential.md` and the bounds hub
   record which regimes are already known-excluded.
 
-## Skill: `/audit` (`.claude/skills/audit/`)
+## Skill: `/audit` (`~/.claude/skills/audit/`, user level since 2026-11-22)
 
 Research audit with mode argument. Gates the pipeline at Phase 2
 and Phase 7. Evaluates theorem novelty, applied utility, and/or
@@ -334,7 +334,7 @@ Calibration data and method: `notes/programme/audit_benchmark/` (blind sandboxes
 "as-of" submission dates, dev/test split; results in
 `calibration_v2_2026-10-26/RESULTS.md`).
 
-## Custom agents (`.claude/agents/`)
+## Custom agents (`~/.claude/agents/`, user level since 2026-11-22)
 
 Six specialized agents for non-audit advisory and review:
 
@@ -422,6 +422,53 @@ Zero-sorry Lean proofs are the ground truth for novel results.
 Prioritize closing sorrys on **novel** results. Classical
 infrastructure sorrys can remain honestly documented.
 
+### Statement audit (adopted 2026-11-25)
+
+**A Lean check verifies the Lean statement, not the claim.** Lean shows that a proof proves a formal
+statement. It does not show that the statement, or a definition under it, says what the sentence citing it
+says. A compiled file is therefore not evidence for a claim until the statement has been read against it.
+(Motivation: arXiv 2610.08144; this repo's own σ-essential `Psi` drift, `SIGMA_ESSENTIAL_REVERSAL_CHECK.md`
+row D. First run, with what each check found: the identification note's `README.md`, 2026-11-25, and its
+`notes/STATEMENT_AUDIT_2026-11-25.md`.)
+
+Before a Lean result is cited as formalised, in a paper, a note or a status file:
+
+1. **Every cited name resolves.** `#check @Name` for each cited declaration, in a file that is compiled.
+   (First run: 5 of 26 citations did not.)
+2. **A card per cited declaration:** the citing sentence, the Lean statement verbatim, a symbol map, what the
+   statement does not cover. **The user reads the card.** That read is the audit; nothing else substitutes
+   for it, and the LLM does not record it as done.
+3. **Totalised operations in the statement.** List each one present and the hypothesis that excludes it:
+   division by zero, ℕ subtraction, `√` and `log` on bad inputs, `sInf`/`sSup`, `fderiv`/`deriv` of a
+   non-differentiable function (0), integral of a non-integrable function (0), inverse of a singular
+   matrix (0), coercions, implicit typeclass assumptions.
+4. **Unused hypotheses.** Read the linter's "unused variable" warnings in the build log. A hypothesis the
+   proof never uses is either unnecessary or is being satisfied by a default value.
+5. **Axioms as a failing test:** `#guard_msgs in #print axioms Name` with the expected line, so that a
+   `sorry` or a project axiom in any dependency breaks the build.
+
+Where a new definition, a hand-expanded formula or a flagged hypothesis is involved, also:
+
+6. **An instance through Mathlib's own objects** (matrix inverse, `Tendsto`, integral), proved to agree with
+   the hand-written form; and for a definition, one example and one non-example.
+7. **Hypothesis mutation, proved.** For a hypothesis that carries meaning: either a proved counterexample to
+   the statement without it, or a proved variant without it and the reason it survives. "The proof does not
+   use h" (item 4) and "the statement is true without h" are different facts.
+8. **A witness** that the hypotheses hold together.
+
+Rules of use:
+- The checks live in one Lean file per audited source, under `QuerySystem/` so the build covers it
+  (`StatementAuditReductionNote.lean` is the pattern). It proves nothing new and says so.
+- **A check that prints nothing has not run.** The compile log must show the `#check` lines. (In the first
+  run a "pass" was a command that never started.)
+- Automatic probes have low recall: most unfaithful statements are true and consistent. Passing items 3 to 8
+  does not show faithfulness. Back-translation by an LLM is at most a smoke test.
+- Lean names stay frozen: a statement that turns out weaker than its name gets a companion theorem, not a
+  rename.
+- Grades for findings: W (the sentence asserts what Lean does not establish, and it matters), C (Lean is a
+  special case and the sentence does not say so), N (a name or citation overstates or does not resolve),
+  J (the statement survives without a hypothesis only through a totalised operation).
+
 ## Repository structure
 
 ```
@@ -432,9 +479,9 @@ infrastructure sorrys can remain honestly documented.
 papers/
   reconstruction/     ← ACTIVE flagship (skeleton + notes/ hubs + oracles/)
   sigma_essential/    ← Ψ witness paper (machine-checked; dissemination-ready)
-  spine/              ← Corpus-level umbrella (reference-only)
+  (spine/ moved 2026-11-22 → ~/Research/Philosophy/spine/)
   paper_i/            ← Synthesis (audited, parked)
-  paper_ii/           ← EA/PR/VDR vocabulary (PARKED 2026-10-27; was the survivor)
+  (paper_ii/ moved 2026-11-22 → ~/Research/Philosophy/distributivity-and-realism/; PARKED 2026-10-27)
   archive/            ← Withdrawn/canned/dead papers
 
 formalization/
@@ -455,3 +502,12 @@ notes/
 archive/              ← Pre-programme material (articles, thesis,
                         superseded drafts, phase 1–3 artifacts)
 ```
+
+**2026-11-22, per-field layout.** Material that belongs to other fields was moved out of this repository, with history,
+into projects of their own (index: `~/Research/README.md`): the ecology stream of `views_across_records/` and its
+scripts → `~/Research/Ecology/synchrony-common-causes/`; `neuro_critical/` and its scripts →
+`~/Research/Neuroscience/neuro-critical/`; `papers/paper_ii/` → `~/Research/Philosophy/distributivity-and-realism/`;
+`papers/spine/` → `~/Research/Philosophy/spine/`. The Lean project, the literature shelf, `WHY.md` and the taxonomies
+stay here and are pointed to from those projects. The agents and the `/audit` skill moved to user level
+(`~/.claude/agents/`, `~/.claude/skills/audit/`) so that every research project can use them; rules common to all the
+research now load from `~/Research/CLAUDE.md`. The tree above predates this and several earlier status changes.

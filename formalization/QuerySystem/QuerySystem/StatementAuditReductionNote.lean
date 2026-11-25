@@ -27,17 +27,38 @@ namespace StatementAudit
 
 /-! ## Every cited name must resolve
 
-The paper cites `ReductionExamples.leaky_condition_number`, `ReductionExamples.exampleA_leaky_effect`
-and `ReductionExamples.drift_deriv_gamma_noise`. Those three are declared after
-`end ReductionExamples`, so their names carry no prefix. -/
+`core.tex` cites 26 Lean names. The 21 below resolve as written. -/
 
-#check @IdentifiedAlgebra.identified_iff_inIdentifiedAlgebra
 #check @IdentifiedAlgebra.identifiedOn_iff_factorsOn
-#check @ReductionExamples.const_on_fibre_iff_fderiv_comp_zero
-#check @ReductionExamples.conditional_mean_of_recorded
+#check @IdentifiedAlgebra.identified_iff_inIdentifiedAlgebra
 #check @ReductionExamples.averaged_drift_hasDerivAt
-#check @leaky_condition_number
+#check @ReductionExamples.comp_eq_zero_iff_range
+#check @ReductionExamples.conditional_mean_of_recorded
+#check @ReductionExamples.const_on_fibre_iff_fderiv_comp_zero
+#check @ReductionExamples.effective_potential_hasDerivAt
+#check @ReductionExamples.exampleC_response_x
+#check @ReductionExamples.exampleC_scaling_invariants
+#check @ReductionExamples.landau_conditional_mean
+#check @ReductionExamples.landau_marginal
+#check @ReductionExamples.response_decomposition
+#check @ReductionExamples.response_sq_le_var_mul_info
+#check @ReductionExamples.reversible_inverse
+#check @ReductionExamples.tilt_integral_hasDerivAt
+#check @exampleB_hidden_rescaling
+#check @exampleC_fast_sector_points
 #check @leaky_condition_number_limit
+#check @local_mean_velocity_matrix
+#check @response_split
+#check @response_split_noinv
+
+/-! The other five are cited with the prefix `ReductionExamples.` but are declared after
+`end ReductionExamples`, so they exist only without it. With the prefix, `#check` fails. -/
+
+#check @drift_deriv_gamma_noise
+#check @exampleA_hidden_rescaling
+#check @exampleA_leaky_effect
+#check @integrated_autocov_symmetric_part
+#check @leaky_condition_number
 
 /-! ## `IdentifiedAlgebra.identified_iff_inIdentifiedAlgebra` (Proposition 2, global part) -/
 
@@ -147,6 +168,17 @@ example (m a c g₁ g₂ ε : ℝ) (hd : m * a - c ^ 2 = 0) :
       = (g₁ ^ 2 * ε ^ 2 * a - 2 * g₁ * g₂ * ε * c + g₂ ^ 2 * m) / (m * a - c ^ 2) := by
   have h : m * (ε ^ 2 * a) - (ε * c) ^ 2 = ε ^ 2 * (m * a - c ^ 2) := by ring
   rw [h, hd]
+  simp
+
+/-- `leaky_condition_number_limit` also survives without `hd`, for the same reason: with
+`m a − c² = 0` and `m ≠ 0` both sides divide by zero. -/
+example (m a c g₁ g₂ : ℝ) (hm : m ≠ 0) (hd : m * a - c ^ 2 = 0) :
+    (g₁ ^ 2 * (0 : ℝ) ^ 2 * a - 2 * g₁ * g₂ * 0 * c + g₂ ^ 2 * m) / (m * a - c ^ 2)
+      = g₂ ^ 2 / (a - c ^ 2 / m) := by
+  have h : a - c ^ 2 / m = 0 := by
+    field_simp
+    linarith
+  rw [hd, h]
   simp
 
 /-- `leaky_condition_number_limit` without `hm` is false (`m = 0`, `a = c = g₂ = 1`). -/

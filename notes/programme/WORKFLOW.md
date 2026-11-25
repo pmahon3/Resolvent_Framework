@@ -461,8 +461,10 @@ Rules of use:
   (`StatementAuditReductionNote.lean` is the pattern). It proves nothing new and says so.
 - **A check that prints nothing has not run.** The compile log must show the `#check` lines. (In the first
   run a "pass" was a command that never started.)
-- Automatic probes have low recall: most unfaithful statements are true and consistent. Passing items 3 to 8
-  does not show faithfulness. Back-translation by an LLM is at most a smoke test.
+- Passing items 3 to 8 does not show faithfulness: an unfaithful statement can be true and consistent
+  (the `Psi` drift was a proved statement of a different claim). Back-translation by an LLM is not a check (arXiv 2610.08144,
+  Remark 3.5). Reported by the literature scout and not read at the source: automatic probes of this kind
+  catch a small share of unfaithful statements (ProofPatch).
 - Lean names stay frozen: a statement that turns out weaker than its name gets a companion theorem, not a
   rename.
 - Grades for findings: W (the sentence asserts what Lean does not establish, and it matters), C (Lean is a

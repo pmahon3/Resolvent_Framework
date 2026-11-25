@@ -472,8 +472,9 @@ Two further steps, tested 2026-11-25 (second run; record in the identification n
 10. **A cold pre-read of the cards** by an agent that did not write the Lean and sees only the cards.
     It is a screen, not the audit. In the test two such readers each named 5 of 5 planted differences
     (weakened conclusion, narrowed type, specialised case, a changed definition) and one raised a
-    low-confidence flag on a clean card. The test hit its ceiling, so it gives no miss rate, and neither
-    reader named the one natural gap of a kind no plant imitated. Show the user the pre-read after their
+    low-confidence flag on a clean card. The test hit its ceiling, so it gives no miss rate; the one
+    natural gap of a kind no plant imitated was noted by one reader without a grade and not raised by
+    the other. Show the user the pre-read after their
     own read, or with their knowledge, never in place of it.
 11. **For a result the user intends to stand on: a blind second formalisation.** An agent of another model
     formalises the paper's sentence from the paper's text alone (footnotes and Lean names removed). The two
@@ -481,9 +482,9 @@ Two further steps, tested 2026-11-25 (second run; record in the identification n
     side. Do not compare the theorems: two proved theorems are always equivalent as propositions, and a
     proof of equivalence can succeed without using either. (Equivalence by proof as a faithfulness check is
     BEq, Liu et al., ICLR 2025, read at the source by the scout; that weakness of it is reported in
-    arXiv 2610.32919, which the scout read through a fetched copy.) In the test the comparison showed the existing Lean starts
-    one step after the paper's definition, and against a planted definition it failed exactly where the
-    plant was. Cost in the test: one agent run of about 67,000 tokens and a 95-line comparison.
+    arXiv 2610.32919, which the scout read through a fetched copy.) In the test the comparison proved the step from the paper's own
+    definition to the existing Lean's rendering of it (already noted on the card, until then only read),
+    and against a planted definition it failed exactly where the plant was. Cost in the test: one agent run of about 67,000 tokens and a 95-line comparison.
 
 Rules of use:
 - The checks live in one Lean file per audited source, under `QuerySystem/` so the build covers it

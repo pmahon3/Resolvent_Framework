@@ -12,6 +12,9 @@ Nothing here proves a new result. Every item tests a STATEMENT:
     agree with the hand-written form;
   * the axioms each cited theorem depends on, as a failing test.
 
+The printed text of the 26 statements and of the project definitions under them is pinned in
+`StatementPinsReductionNote.lean`.
+
 A passing file does NOT show that a statement says what the paper's sentence says. That is read by
 hand from the cards in the note's `notes/STATEMENT_AUDIT_2026-11-25.md`.
 -/
@@ -27,7 +30,7 @@ namespace StatementAudit
 
 /-! ## Every cited name must resolve
 
-`core.tex` cites 26 Lean names. The 21 below resolve as written. -/
+`core.tex` cites 26 Lean names. These 21 resolved as first cited. -/
 
 #check @IdentifiedAlgebra.identifiedOn_iff_factorsOn
 #check @IdentifiedAlgebra.identified_iff_inIdentifiedAlgebra
@@ -51,8 +54,9 @@ namespace StatementAudit
 #check @response_split
 #check @response_split_noinv
 
-/-! The other five are cited with the prefix `ReductionExamples.` but are declared after
-`end ReductionExamples`, so they exist only without it. With the prefix, `#check` fails. -/
+/-! The other five were cited with the prefix `ReductionExamples.` until 2026-11-25. They are declared
+after `end ReductionExamples`, so they exist only without it; with the prefix, `#check` fails.
+`core.tex` now cites them as below. -/
 
 #check @drift_deriv_gamma_noise
 #check @exampleA_hidden_rescaling

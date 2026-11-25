@@ -435,9 +435,13 @@ Before a Lean result is cited as formalised, in a paper, a note or a status file
 
 1. **Every cited name resolves.** `#check @Name` for each cited declaration, in a file that is compiled.
    (First run: 5 of 26 citations did not.)
-2. **A card per cited declaration:** the citing sentence, the Lean statement verbatim, a symbol map, what the
-   statement does not cover. **The user reads the card.** That read is the audit; nothing else substitutes
-   for it, and the LLM does not record it as done.
+2. **A card per cited declaration:** the citing sentence, the Lean statement verbatim, **every project
+   definition the statement unfolds to** (`#statement_closure Name`, in `QuerySystem/StatementClosure.lean`),
+   a symbol map, what the statement does not cover. **The user reads the card.** That read is the audit;
+   nothing else substitutes for it, and the LLM does not record it as done. A proved theorem says only what
+   its definitions say: the reader must read "the definitions used hereditarily in stating the formal
+   theorem" (Pollack 1998; so also Adams 2016 §3.1.2 and the Lean reference, "Validating Proofs"; all three
+   read at the source by the scout). The `Psi` drift was in two definitions.
 3. **Totalised operations in the statement.** List each one present and the hypothesis that excludes it:
    division by zero, ℕ subtraction, `√` and `log` on bad inputs, `sInf`/`sSup`, `fderiv`/`deriv` of a
    non-differentiable function (0), integral of a non-integrable function (0), inverse of a singular
@@ -446,25 +450,57 @@ Before a Lean result is cited as formalised, in a paper, a note or a status file
    proof never uses is either unnecessary or is being satisfied by a default value.
 5. **Axioms as a failing test:** `#guard_msgs in #print axioms Name` with the expected line, so that a
    `sorry` or a project axiom in any dependency breaks the build.
+6. **Pins (added 2026-11-25, second run).** A generated file pins, with `#guard_msgs`, the printed text of
+   each cited statement, of each project definition under it, and of the list of those definitions
+   (`StatementPinsReductionNote.lean` is the pattern). When a pin fails, the cards built from that text are
+   stale and the read is void until redone. Generate the text with the project's build options
+   (`lake env lean -Dpp.unicode.fun=true …`, or from the build's own output): Lean prints differently
+   without them, and the first generated file failed for that reason.
 
 Where a new definition, a hand-expanded formula or a flagged hypothesis is involved, also:
 
-6. **An instance through Mathlib's own objects** (matrix inverse, `Tendsto`, integral), proved to agree with
+7. **An instance through Mathlib's own objects** (matrix inverse, `Tendsto`, integral), proved to agree with
    the hand-written form; and for a definition, one example and one non-example.
-7. **Hypothesis mutation, proved.** For a hypothesis that carries meaning: either a proved counterexample to
+8. **Hypothesis mutation, proved.** For a hypothesis that carries meaning: either a proved counterexample to
    the statement without it, or a proved variant without it and the reason it survives. "The proof does not
    use h" (item 4) and "the statement is true without h" are different facts.
-8. **A witness** that the hypotheses hold together.
+9. **A witness** that the hypotheses hold together.
+
+Two further steps, tested 2026-11-25 (second run; record in the identification note's `README.md` and
+`notes/statement_audit_methods_2026-11-25/`):
+
+10. **A cold pre-read of the cards** by an agent that did not write the Lean and sees only the cards.
+    It is a screen, not the audit. In the test two such readers each named 5 of 5 planted differences
+    (weakened conclusion, narrowed type, specialised case, a changed definition) and one raised a
+    low-confidence flag on a clean card. The test hit its ceiling, so it gives no miss rate, and neither
+    reader named the one natural gap of a kind no plant imitated. Show the user the pre-read after their
+    own read, or with their knowledge, never in place of it.
+11. **For a result the user intends to stand on: a blind second formalisation.** An agent of another model
+    formalises the paper's sentence from the paper's text alone (footnotes and Lean names removed). The two
+    are then compared **by proof at the level of the definitions**, with the hypothesis lists set side by
+    side. Do not compare the theorems: two proved theorems are always equivalent as propositions, and a
+    proof of equivalence can succeed without using either. (Equivalence by proof as a faithfulness check is
+    BEq, Liu et al., ICLR 2025, read at the source by the scout; that weakness of it is reported in
+    arXiv 2610.32919, which the scout read through a fetched copy.) In the test the comparison showed the existing Lean starts
+    one step after the paper's definition, and against a planted definition it failed exactly where the
+    plant was. Cost in the test: one agent run of about 67,000 tokens and a 95-line comparison.
 
 Rules of use:
 - The checks live in one Lean file per audited source, under `QuerySystem/` so the build covers it
   (`StatementAuditReductionNote.lean` is the pattern). It proves nothing new and says so.
 - **A check that prints nothing has not run.** The compile log must show the `#check` lines. (In the first
   run a "pass" was a command that never started.)
-- Passing items 3 to 8 does not show faithfulness: an unfaithful statement can be true and consistent
-  (the `Psi` drift was a proved statement of a different claim). Back-translation by an LLM is not a check (arXiv 2610.08144,
-  Remark 3.5). Reported by the literature scout and not read at the source: automatic probes of this kind
-  catch a small share of unfaithful statements (ProofPatch).
+- Passing the mechanical items does not show faithfulness: an unfaithful statement can be true and
+  consistent (the `Psi` drift was a proved statement of a different claim). Back-translation by an LLM is
+  not a check (arXiv 2610.08144, Remark 3.5). Automatic probes of the statement alone (counterexample
+  search, vacuity, drop-one-hypothesis) flagged few of the unfaithful statements in the one study found:
+  recall 0.049 to 0.081 at precision 0.96 to 0.88, strict and broad reading (ProofPatch, arXiv 2611.01357,
+  §7.3 and Table 2; read by the scout through a fetched copy, not by us).
+- Seeded errors (planting known differences and counting catches) are not adopted as a measure of the
+  audit: the scout found no study showing they predict the miss rate on natural errors, and our one trial
+  hit its ceiling. A sealed seeded set may be offered to the user as practice.
+- `lake env lean File.lean` does not apply the options in `lakefile.toml`. The check of record is
+  `lake build`.
 - Lean names stay frozen: a statement that turns out weaker than its name gets a companion theorem, not a
   rename.
 - Grades for findings: W (the sentence asserts what Lean does not establish, and it matters), C (Lean is a

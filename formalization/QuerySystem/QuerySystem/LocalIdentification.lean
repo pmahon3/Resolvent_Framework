@@ -351,36 +351,52 @@ end Slice
 /-! ### Axioms, as a failing test -/
 
 /-- info: 'LocalIdentification.obsEquiv_of_same_fibre' does not depend on any axioms -/
-#guard_msgs in #print axioms obsEquiv_of_same_fibre
+#guard_msgs in
+#print axioms obsEquiv_of_same_fibre
 /-- info: 'LocalIdentification.not_identifiedOn_of_not_isolated' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms not_identifiedOn_of_not_isolated
+#guard_msgs in
+#print axioms not_identifiedOn_of_not_isolated
 /-- info: 'LocalIdentification.fibre_not_identified' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms fibre_not_identified
+#guard_msgs in
+#print axioms fibre_not_identified
 /-- info: 'LocalIdentification.rho_eq_of_obsEquivFamily_local' does not depend on any axioms -/
-#guard_msgs in #print axioms rho_eq_of_obsEquivFamily_local
+#guard_msgs in
+#print axioms rho_eq_of_obsEquivFamily_local
 /-- info: 'LocalIdentification.exists_nhds_mapsTo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms exists_nhds_mapsTo
+#guard_msgs in
+#print axioms exists_nhds_mapsTo
 /-- info: 'LocalIdentification.identifiedOn_of_factorsOn_local' depends on axioms: [Quot.sound] -/
-#guard_msgs in #print axioms identifiedOn_of_factorsOn_local
+#guard_msgs in
+#print axioms identifiedOn_of_factorsOn_local
 /-- info: 'LocalIdentification.identifiedOn_iff_factorsOn_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms identifiedOn_iff_factorsOn_local
+#guard_msgs in
+#print axioms identifiedOn_iff_factorsOn_local
 /-- info: 'LocalIdentification.ker_le_iff_mem_rowspan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms ker_le_iff_mem_rowspan
+#guard_msgs in
+#print axioms ker_le_iff_mem_rowspan
 /-- info: 'LocalIdentification.span_rows_fromRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms span_rows_fromRows
+#guard_msgs in
+#print axioms span_rows_fromRows
 /-- info: 'LocalIdentification.rowspan_iff_rank_fromRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms rowspan_iff_rank_fromRows
+#guard_msgs in
+#print axioms rowspan_iff_rank_fromRows
 /-- info: 'LocalIdentification.mem_rowspan_iff_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms mem_rowspan_iff_rank
+#guard_msgs in
+#print axioms mem_rowspan_iff_rank
 /-- info: 'LocalIdentification.eventually_rowspan_of_rank_const' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms eventually_rowspan_of_rank_const
+#guard_msgs in
+#print axioms eventually_rowspan_of_rank_const
 /-- info: 'LocalIdentification.eventually_mem_rowspan_of_rank_const' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms eventually_mem_rowspan_of_rank_const
+#guard_msgs in
+#print axioms eventually_mem_rowspan_of_rank_const
 /-- info: 'LocalIdentification.eventually_ker_of_rank_const' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms eventually_ker_of_rank_const
+#guard_msgs in
+#print axioms eventually_ker_of_rank_const
 /-- info: 'LocalIdentification.rho_eq_iff_slice' does not depend on any axioms -/
-#guard_msgs in #print axioms rho_eq_iff_slice
+#guard_msgs in
+#print axioms rho_eq_iff_slice
 /-- info: 'LocalIdentification.identifiedOn_iff_const_on_slices' does not depend on any axioms -/
-#guard_msgs in #print axioms identifiedOn_iff_const_on_slices
+#guard_msgs in
+#print axioms identifiedOn_iff_const_on_slices
 
 end LocalIdentification

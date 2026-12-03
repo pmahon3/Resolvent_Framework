@@ -215,20 +215,28 @@ theorem fit_condition_lower_bound {P R X Y W : Type*}
 /-! ### Axioms, as a failing test -/
 
 /-- info: 'ForwardErrorChain.flow_time_derivative_of_invariance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms flow_time_derivative_of_invariance
+#guard_msgs in
+#print axioms flow_time_derivative_of_invariance
 /-- info: 'ForwardErrorChain.forward_error_eq_integral_of_flow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms forward_error_eq_integral_of_flow
+#guard_msgs in
+#print axioms forward_error_eq_integral_of_flow
 /-- info: 'ForwardErrorChain.linear_forward_error' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms linear_forward_error
+#guard_msgs in
+#print axioms linear_forward_error
 /-- info: 'ForwardErrorChain.hidden_update_sensitivity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms hidden_update_sensitivity
+#guard_msgs in
+#print axioms hidden_update_sensitivity
 /-- info: 'ForwardErrorChain.recorded_mean_sensitivity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms recorded_mean_sensitivity
+#guard_msgs in
+#print axioms recorded_mean_sensitivity
 /-- info: 'ForwardErrorChain.gaussian_step_score' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms gaussian_step_score
+#guard_msgs in
+#print axioms gaussian_step_score
 /-- info: 'ForwardErrorChain.exampleA_relabelling_transient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms exampleA_relabelling_transient
+#guard_msgs in
+#print axioms exampleA_relabelling_transient
 /-- info: 'ForwardErrorChain.fit_condition_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms fit_condition_lower_bound
+#guard_msgs in
+#print axioms fit_condition_lower_bound
 
 end ForwardErrorChain

@@ -424,6 +424,14 @@ infrastructure sorrys can remain honestly documented.
 
 ### Statement audit (adopted 2026-11-25)
 
+**Amended 2026-12-03.** User: "Let's remove the statement cards from our workflow. It's not really working for me."
+Dropped from the default workflow: item 2 (a card per cited declaration, and the user's read of it), item 6 (pins of
+the card text), item 10 (cold pre-read of cards) and item 11 (blind second formalisation). Kept: items 1, 3, 4 and 5.
+What item 2's card held moves into the Lean file's header: for each theorem, the claim it backs, what it covers and
+what it does not. Item 5's guards go in the two-line form (`#guard_msgs in`, then `#print axioms Name` on the next
+line): under the lakefile's linter set the one-line form fails. Items 7–9 stay available for a new definition.
+The text below is kept as the record of the method as adopted.
+
 **A Lean check verifies the Lean statement, not the claim.** Lean shows that a proof proves a formal
 statement. It does not show that the statement, or a definition under it, says what the sentence citing it
 says. A compiled file is therefore not evidence for a claim until the statement has been read against it.

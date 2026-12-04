@@ -96,6 +96,9 @@ ratio is off, and no change of observable or lag repairs it. Approach to a cycle
 change of observable cannot repair it, a merely continuous one could.
 
 **Conjectures.**
+   **[Audit 2026-12-04]** Conjecture 1 is owned: Botvinick-Greenhouse–Martin–Yang 2024 (arXiv:2412.00589, Thm S3.1,
+   Remark S3.1) and Sussmann's realisation theory. §4's "known noise-amplification factor" is, for state and
+   parameters, Parlitz et al. 2015 (arXiv:1507.05993, eqs. 26–27). See `AUDIT_delay_reduction_2026-12-04.md`.
 1. *Zero remainder is conjugacy.* Suppose the delay maps of both the computed and the true system are one-to-one, with
    inverses in the class. Then the remainder is zero exactly when the scheme's lag map is conjugate, by a map in the
    class, to the true flow's map for some lag. ⟦HAND⟧, from §3 statement 3; the bookkeeping of regularity is not

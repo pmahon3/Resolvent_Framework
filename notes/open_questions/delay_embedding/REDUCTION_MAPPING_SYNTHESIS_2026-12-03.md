@@ -1,5 +1,9 @@
 reviewed: false
 
+**Audited 2026-12-04 (`AUDIT_delay_reduction_2026-12-04.md`): PARKED.** C1–C3 owned (Parlitz et al. 2015;
+Botvinick-Greenhouse–Martin–Yang 2024; Sussmann; Phillips 1973; Hansen–Sargent 1983); C4 fails the methodology bar
+(no estimator, one linear pair). Possible home: one worked example in the reduction paper, credited.
+
 # The delay reconstruction read as a reduction: synthesis (2026-12-03)
 
 Sources: `PLAN_reduction_mapping_2026-12-03.md`; results `REDUCTION_MAPPING_{A,B,C,D}_2026-12-03.md`. Second read done (`REDUCTION_MAPPING_SECOND_READ_2026-12-03.md`, 2026-12-04): 7 confirmed, 5 gaps, 1 false, 1

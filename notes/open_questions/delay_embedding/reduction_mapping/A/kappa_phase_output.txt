@@ -1,0 +1,29 @@
+period T = 6.6632868593, amplitude 2.008620, |x(phi+1/2)+x(phi)|max/amp = 2.0e-13
+
+P1/P3: max over phase of kappa_g (phase claim, theta = phase), exact lag, derivative from v
+ lag  | R(s) batch 9 | w=2 exact | rel diff | w=2 batch-9 route (4096 grid, rounded lag, np.gradient) | rel diff | w=3 exact
+ 0.05 |     0.37816    |   0.3784  |   0.07%  |     0.3782                                            |  0.001%  |   0.2141
+ 0.10 |     0.24844    |   0.2486  |   0.05%  |     0.2484                                            |  0.000%  |   0.1372
+ 0.20 |     0.16017    |   0.1601  |   0.02%  |     0.1602                                            |  0.000%  |   0.0914
+ 0.30 |     0.16017    |   0.1601  |   0.02%  |     0.1602                                            |  0.000%  |   0.0914
+ 0.40 |     0.24844    |   0.2486  |   0.05%  |     0.2484                                            |  0.000%  |   0.1372
+ 0.45 |     0.37816    |   0.3784  |   0.07%  |     0.3782                                            |  0.001%  |   0.2141
+ 0.48 |     0.81921    |   0.8200  |   0.09%  |     0.8192                                            |  0.003%  |   0.4255
+ 0.52 |     0.81921    |   0.8200  |   0.09%  |     0.8192                                            |  0.003%  |   0.4255
+ 0.55 |     0.37816    |   0.3784  |   0.07%  |     0.3782                                            |  0.001%  |   0.2141
+ 0.60 |     0.24844    |   0.2486  |   0.05%  |     0.2484                                            |  0.000%  |   0.1372
+ 0.70 |     0.16017    |   0.1601  |   0.02%  |     0.1602                                            |  0.000%  |   0.0914
+ 0.80 |     0.16017    |   0.1601  |   0.02%  |     0.1602                                            |  0.000%  |   0.0914
+ 0.90 |     0.24844    |   0.2486  |   0.05%  |     0.2484                                            |  0.000%  |   0.1372
+ 0.95 |     0.37816    |   0.3784  |   0.07%  |     0.3782                                            |  0.001%  |   0.2141
+largest rel diff exact vs R: 0.095%;  route vs R: 0.003%
+w=3 below w=2 at all 14 lags: True; ratio w3/w2 range 0.519..0.570
+four independent classes (F2): [0.160131, 0.248565, 0.378426, 0.819987]
+
+P2: half period. Roots of x' are phi = 0 (max of x, by construction) and the half-period point.
+ w=2: root of x' at phi=+2.267e-17: J = [-1.44e-16  4.60e-12], ||J||/max||J|| = 1.8e-13  (kappa_g = 1/||J|| = 2.17e+11; max ||J|| 25.24)
+ w=2: root of x' at phi=+5.000e-01: J = [4.67e-15 4.59e-12], ||J||/max||J|| = 1.8e-13  (kappa_g = 1/||J|| = 2.18e+11; max ||J|| 25.24)
+ w=3: root of x' at phi=+2.267e-17: J = [-1.44e-16  4.60e-12  5.74e-15], ||J||/max||J|| = 1.5e-13  (kappa_g = 1/||J|| = 2.17e+11; max ||J|| 30.91)
+ w=3: root of x' at phi=+5.000e-01: J = [4.67e-15 4.59e-12 1.31e-14], ||J||/max||J|| = 1.5e-13  (kappa_g = 1/||J|| = 2.18e+11; max ||J|| 30.91)
+ sign of x' at phi = -1e-3, +1e-3: +1, -1
+ v at the event (exact zero by construction): 2.8e-16;  x'(1/2) from dense output: 4.60e-12

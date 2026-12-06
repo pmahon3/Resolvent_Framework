@@ -61,6 +61,7 @@ import QuerySystem.PruningTheorem
 import QuerySystem.QuerySystem
 import QuerySystem.ReconstructionTheorem
 import QuerySystem.RelationalDelay
+import QuerySystem.SetValuedGluing
 import QuerySystem.SigmaEssentialBareForm
 import QuerySystem.SigmaEssentialConjectures
 import QuerySystem.SigmaEssentialLocalization

@@ -2,6 +2,8 @@ reviewed: false
 
 # Set-valued gluing with continuous values: statements (2026-12-05)
 
+**2026-12-06:** independent hostile read `SECOND_READ_2026-12-06.md`: 21 CONFIRMED, 4 GAP, 0 FALSE. The four gaps (scope of "smallest"; several records on one pair; the one-loop heading; §6 centred ranges) are fixed below, with two optional clarifications (disc distance; the per-overlap example).
+
 Batch 1, item 1 of `PLAN_2026-12-05.md`. Every result below comes from
 `~/Research/Statistics/identification-through-reduction/notes/seams/SEAM_C_2026-12-03.md` (rounds 1–3, cited as
 "source"), with the corrections of `SEAM_C_SECOND_READ_2026-12-03.md` (cited as "second read") folded in. Prior-art
@@ -41,8 +43,9 @@ and `READS_A_THESIS_2026-12-05.md` ("thesis read") in the same `notes/` folder; 
 - ⟦HAND⟧ Drop any one record and a point fits. For example, without AD, b = ½ = 1 − d² gives d = 1/√2.
 - Each loop closes on its own. The two loops close at different places, and that is the failure.
 
-Scope. Values in compact intervals. Records are compact and connected: segments and arcs. Theorem 3 shows the diamond is
-the smallest graph on which such records can fail.
+Scope. Values in compact intervals. Records are compact and connected: segments and arcs. Among graphs on which such
+records can fail, the diamond has the fewest vertices and edges (Theorem 3 with the ⟦HAND⟧ count there). K₂,₃ and the
+bowtie also fail and do not contain it.
 
 ## 2. Definitions
 
@@ -59,8 +62,8 @@ V with a family 𝒮 of distinct subsets of V, the *scopes*.
 
     p_{S∩S′}(R_S) = p_{S∩S′}(R_{S′}).
 
-- The condition is per overlap, not per quantity. Two records on (z₁, z₂), one equal to {00, 11} and one to {01, 10},
-  agree on each quantity alone and on the pair do not.
+- The condition is per overlap, not per quantity. Two face records sharing the pair (z₁, z₂), one projecting onto
+  {00, 11} and one onto {01, 10}, agree on each quantity alone and on the pair do not.
 - For pair records on a simple graph, overlaps are single quantities. Then each quantity v has one common image I_v,
   and each record projects onto I_v. In constraint-satisfaction terms this is *arc consistency* with domains I_v. For
   face records it is *pairwise consistency* in the database sense (Beeri–Fagin–Maier–Yannakakis 1983, recall).
@@ -198,10 +201,14 @@ no-disturbance on G has a joint point iff every component of G has cycle rank at
   - On e₂, joining p to q, put x_q = 1 − x_p². It misses (½, ½) in either orientation: x_q = ¾ at x_p = ½, and
     x_p = 1/√2 at x_q = ½.
   - Every record has images [0, 1]. So no-disturbance holds, and there is no joint point.
-- ⟦HAND⟧ (mine) The smallest simple graph of cycle rank 2 is the diamond K₄⁻: three vertices carry at most three edges,
-  cycle rank at most 1, and four vertices need five edges. The worked case is this construction there.
-- Scope: scopes are distinct, so G is simple. With two or more records on one pair the count changes: three spanning
-  continua on one pair need not share a point: the diagonal, the anti-diagonal and the curve x_q = 1 − x_p².
+- ⟦HAND⟧ (mine; checked, second read 2026-12-06) Fewest vertices and edges: among simple graphs of cycle rank 2 the
+  diamond K₄⁻ is the only one on four vertices (three vertices carry at most three edges, cycle rank at most 1; four
+  vertices need five edges). The worked case is this construction there. K₂,₃ and the bowtie also have cycle rank 2 and
+  do not contain the diamond.
+- Scope: scopes are distinct, so G is simple. Several records on one pair are a different design: no-disturbance per
+  overlap would force them equal, so they must be required to agree on each quantity. With that, the cycle-rank
+  criterion is unchanged (Theorem 1's proof runs on a loop of length 2), and the smallest failure is three records on
+  one pair: the diagonal, the anti-diagonal and the curve x_q = 1 − x_p² share no point.
 
 **What fails beyond one loop.** (CONFIRMED; source R3.4a) Fix a spanning tree, a root r, and the loops closed by the
 edges outside the tree.
@@ -314,8 +321,7 @@ barycentric coordinate of x at Z. Write (x; x′) for a point of H × H. For eac
 - What the source got wrong: it claimed a cycle-rank-3 version (four arcs: identity, Q_A, Q_B, Q_C) in which every
   two-loop part glues. False: the three Q-arcs alone already fail, by (c).
 
-**Tools.** Barycentric coordinates; that an affine inequality holding on generators holds on their hull. That convex
-sets meeting pairwise need not share a point is Helly's theorem being sharp (standard). Not found as a construction in
+**Tools.** Barycentric coordinates; that an affine inequality holding on generators holds on their hull. Not found as a construction in
 any source read. It is arc consistent and not path consistent: the pair (B; C) ∉ Q_A (gluing read §3c, ⟦HAND⟧). So it
 lies outside the hypotheses of the convex constraint-satisfaction theorems and is neither given nor excluded by them.
 
@@ -323,7 +329,7 @@ lies outside the hypotheses of the convex constraint-satisfaction theorems and i
 
 **Statement.** Let 𝔻 ⊆ ℝ² be the closed unit disc and
 
-    R = {(x, y) ∈ 𝔻 × 𝔻 : |x − y| ≥ ½}.
+    R = {(x, y) ∈ 𝔻 × 𝔻 ⊆ ℝ² × ℝ² : ‖x − y‖ ≥ ½}   (Euclidean distance between points of the disc).
 
 R is compact and connected, both its images are 𝔻, and it misses the diagonal. On K₃ with every value in 𝔻, put R on
 the edge v₁v₂ and the identity on v₂v₃ and v₃v₁. The family has no-disturbance and no joint point. So Theorem 1 fails
@@ -361,7 +367,7 @@ a gluing criterion (gluing read, L5). The finite analogue is owned and read: on 
 contextual vertices are the bijective supports whose holonomy is a k-cycle, k ≥ 2 (Kharoof–Ipek–Okay 2024, Def. 4.1,
 Thm 4.4).
 
-### On one loop, the value space decides
+### On one loop, the value space and the type of record decide
 
 From Theorems 1 and 6, Proposition 4′ and the remark. Records have full images throughout.
 - Compact intervals, compact connected records: glued (Theorem 1).
@@ -495,6 +501,7 @@ criterion.
 In this regime (compact values; views that agree with each neighbour on what they share) connected views of
 interval-valued quantities always close a single loop, so their disagreement takes one of two shapes: two loops that
 each close but at different places, or values with room to slip past, as on the disc, where one view's partners for a
-point form an annulus round it, or on the circle, under a rotation. Convex views close every loop at once when each
-quantity's range has a centre, and can fail without one (a triangle of values) or when neighbours share only one
-quantity each (the Pasch configuration), with nothing running to infinity.
+point form an annulus round it, or on the circle, under a rotation. Convex views on pairs of quantities close every
+loop at once when each quantity's range has a centre, and can fail without one (a triangle of values). Convex views on
+larger scopes can fail even with centred ranges, when neighbours share only one quantity each (the Pasch configuration,
+every range [0, 1]). Nothing runs to infinity.

@@ -1,7 +1,9 @@
 /-
 The dual structure of the compatible set and of the condition number of a claim in
 `~/Research/Statistics/identification-through-reduction/paper/core.tex` (Definition 1,
-`eq:beta`; §3.2, `eq:tube`; Definition 2, `eq:condg`; Lemma 1, `lem:bound`), as of 2026-12-02.
+`eq:beta`; §2.2, `eq:tube`; Definition 2, `eq:condg`; Lemma 1(b), `lem:bound`). Written against the
+paper of 2026-12-02; the places named below were brought up to the paper of 2026-12-08, in which
+Lemma 1 has three parts and the sentences this file backs are in its part (b). The labels are unchanged.
 The claims are the hand claims of that project's `doc/LOG.md`, entry 2026-12-02 ("the dual
 structure"), numbered D1–D6 in the request for this file. Statement-audit cards:
 `~/Research/Statistics/identification-through-reduction/notes/LEAN_CARDS_dual_2026-12-02.md`.
@@ -41,10 +43,10 @@ the item then backs only the LOG's hand claim, quoted.
     `image_inter_ssubset_example`: strict (`⊂`) for the constant map `Bool → Unit` on `{true}`
     and `{false}`; `image_iUnion_eq` (Mathlib `Set.image_iUnion`): image does keep unions.
   - D4c `admitted_iInter`: the same statement as `preimage_iInter_eq`, named for its reading.
-    `admitted_together_eq_preimage_pi` (§4, "the models the records admit together are
+    `admitted_together_eq_preimage_pi` (§3, "the models the records admit together are
     Θ_adm ∩ ⋂_k Θ_{U_k}(y_k)", without Θ_adm): with a binding function `F i` per condition,
     `⋂ i, F i ⁻¹' B i` is the preimage of the box `univ.pi B` under `θ ↦ (F i θ)_i`.
-* D5. Definition 2 (`eq:condg`) for a scalar claim. Lemma 1, last sentence, "At a point, κ_g is
+* D5. Definition 2 (`eq:condg`) for a scalar claim. Lemma 1(b), first sentence, "At a point. κ_g is
   finite exactly when Dg vanishes on ker J", and its proof step "If Dg v ≠ 0 for some v ∈ ker J
   ... κ_g = ∞". LOG: "κ_g = sup{|Dg v| : ‖Jv‖ ≤ 1} = min{‖w‖ : Jᵀw = Dgᵀ}, ∞ when no w" and
   "local identification is Dg in the image of Jᵀ".
@@ -58,10 +60,11 @@ the item then backs only the LOG's hand claim, quoted.
     `riesz_on_submodule`. The matrix form of the same fact is
     `LocalIdentification.ker_le_iff_mem_rowspan`.
   - `bddAbove_iff_ker` (D5a, c, d): `{|ℓ v| : ‖J v‖ ≤ 1}` is bounded above iff `ℓ` vanishes on
-    `ker J`; the scalar case of Lemma 1's last sentence.
-* D6. No sentence; request D6 (the pulled-back metric). Nearest text: the display
-  "‖JΔθ‖² = Δθᵀ I₁ Δθ" after Lemma 1 and the expansion of `eq:jointmetric` in §4. Both assert more
-  (J†J = I₁; a weight I_{𝒞,k}; a sum over k), and that is not checked.
+    `ker J`; the scalar case of Lemma 1(b)'s first sentence.
+* D6. No sentence; request D6 (the pulled-back metric). Nearest text: the convention
+  "let ‖JΔθ‖² = Δθᵀ I₁ Δθ" at the end of §1.4 and in §4.3. It sets more than this item has (the form
+  is I₁, a Fisher information), and that is not checked. The display `eq:jointmetric`, which this
+  item also named, was removed from the paper on 2026-12-06.
   - `norm_sq_eq_inner_adjoint_comp`: `‖J v‖ ^ 2 = ⟪v, (J† ∘ J) v⟫`.
 
 D1–D4 and D6 restate Mathlib lemmas or follow from them in a line; nothing in them is new.
@@ -69,8 +72,10 @@ D1–D4 and D6 restate Mathlib lemmas or follow from them in a line; nothing in 
 What is not checked.
 * Claims with values in ℝ^q, q > 1: D5 is for a scalar claim only; the form for q > 1 is not
   stated.
-* From the LOG: κ_g² = Dg (JᵀJ)⁺ Dgᵀ; "A_ρ is the image of the pullback ρ*". From the paper: the
-  bounds of Lemma 1 (`eq:settled`, `eq:forward`, `eq:forwardg`) and anything "to first order".
+* From the LOG: κ_g² = Dg (JᵀJ)⁺ Dgᵀ (for JᵀJ invertible, the second sentence of Lemma 1(b), see
+  `ReductionHub.cond_sq_eq_inv_form`); "A_ρ is the image of the pullback ρ*". From the paper: the
+  bounds of Lemma 1(c) (`eq:settled`, `eq:forward`, `eq:forwardg`, `eq:forwardrho`), the sorting
+  statement of Lemma 1(a) (see `LocalFibres.lean`), and anything "to first order".
 * Nothing ties `J` and `ℓ` to derivatives; they are abstract continuous linear maps. Nothing ties
   the inner product of `F` to I₁ or to a Fisher information: D6 holds for whatever inner products
   `E` and `F` carry.
@@ -205,7 +210,7 @@ theorem admitted_iInter {ι : Sort*} (f : α → β) (B : ι → Set β) :
     f ⁻¹' (⋂ i, B i) = ⋂ i, f ⁻¹' (B i) :=
   Set.preimage_iInter
 
-/-- D4c, family form (§4, "the models the records admit together"): with a binding function
+/-- D4c, family form (§3, "the models the records admit together"): with a binding function
 `F i` per condition, the intersection of the admitted sets is the preimage of the box
 `∏ i, B i` under the joint binding function `θ ↦ (F i θ)_i`. -/
 theorem admitted_together_eq_preimage_pi {ι Θ : Type*} {V : ι → Type*} (F : ∀ i, Θ → V i)
@@ -331,7 +336,7 @@ theorem representable_iff_ker [FiniteDimensional ℝ F] (J : E →L[ℝ] F) (ℓ
   rw [← hf v, hu]
   rfl
 
-/-- D5a–d together, as Lemma 1 states it for a scalar claim: the supremum is bounded iff `ℓ`
+/-- D5a–d together, as Lemma 1(b) states it for a scalar claim: the supremum is bounded iff `ℓ`
 vanishes on `ker J`. -/
 theorem bddAbove_iff_ker [FiniteDimensional ℝ F] (J : E →L[ℝ] F) (ℓ : E →L[ℝ] ℝ) :
     BddAbove {r | ∃ v, ‖J v‖ ≤ 1 ∧ r = |ℓ v|} ↔ ∀ v, J v = 0 → ℓ v = 0 := by

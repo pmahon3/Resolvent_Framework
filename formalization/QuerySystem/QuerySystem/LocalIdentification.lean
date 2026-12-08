@@ -71,6 +71,23 @@ in `D`; T2 adds the existence of `U` and the → direction.
 Compiling this file is not the statement audit of
 `~/Research/Mathematics/Resolvent_Framework/notes/programme/WORKFLOW.md` (§ Lean as verification).
 The cards are written; no one has yet read these statements against the sentences they are for.
+
+Against the paper of 2026-12-08. Everything above is as written on 2026-12-01 and quotes that
+version's sentences.
+
+* The paper's places. The slice step (T4, with `ReductionExamples.const_on_fibre_iff_fderiv_comp_zero`)
+  is now Lemma 1(a), (eq:slices), which the proofs of Propositions 2 and 3 cite. Proposition 2's
+  local statement is a display: the condition on a neighbourhood where `Dρ` has constant rank,
+  and at the point alone where `[Dρ; Dg]` has constant rank too (T3). The sentences quoted above
+  are worded differently there. Of the three counterexamples listed under "Not checked", only
+  `f(c) = c + c² sin(1/c)` was found in the paper by search on 2026-12-08.
+* The constant rank theorem. "Not in this Mathlib" above is as of 2026-12-01. Since 2026-12-07
+  `LocalFibres.lean` proves it for C¹ maps between normed spaces (`constantRank_normal_form`)
+  and the sorting on a neighbourhood with no chart assumed (`constantRank_local_fibres`,
+  `constantRank_sorting_germ`). T4 here still takes the chart as a hypothesis and has not been
+  restated on top of `LocalFibres`.
+* Cards. The statement cards and the required read of them were dropped on 2026-12-03
+  (`~/Research/CLAUDE.md`, Method). The last paragraph above is as of 2026-12-01.
 -/
 import QuerySystem.IdentifiedAlgebra
 import Mathlib.LinearAlgebra.Matrix.Rank

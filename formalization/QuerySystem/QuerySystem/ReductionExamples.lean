@@ -1,6 +1,6 @@
 /-
 Machine-checked pieces of the running examples and of the Cauchy–Schwarz step in
-`~/Work/INN-Science/identification-through-reduction/paper/core.tex` (2026-11-20).
+`~/Research/Statistics/identification-through-reduction/paper/core.tex` (2026-11-20).
 
 * Example B (Landau free energy with a slaved secondary variable `y`, record `m`):
   - `F_complete_square`: a field `h` on the hidden variable shifts the quadratic coefficient `a`
@@ -24,6 +24,34 @@ Machine-checked pieces of the running examples and of the Cauchy–Schwarz step 
 
 Not formalised: the general Proposition 4 (differentiation under the integral sign), the
 constant-rank local forms of Propositions 2–3, and anything about the leak.
+
+Against the paper of 2026-12-08 (by search of `core.tex` and of its receipts list
+`notes/CHECKS.md` on that date). Everything above is as written on 2026-11-20, in that version's
+numbering, and is kept as the record of what each theorem was written for.
+
+* Numbering. The paper now has Lemma 1, Propositions 1–4 (`prop:kernel`, `prop:target`,
+  `prop:rank`, `prop:forward`) and Conjecture 1. Its Proposition 4 is the condition number of a
+  claim through a reduction. "Proposition 4" and "Proposition 5" above and in the section
+  headings below are statements of the 2026-11-20 version (the derivative of the effective
+  potential; the averaged reduced effect at `ε = 0`). The paper of 2026-12-08 states neither,
+  has no display labelled (eq:cramerrao) and no sample-complexity line, and its §4.3 is
+  "Information", not the counterexample named above. The theorems under those headings are
+  checked statements that no sentence of the paper of 2026-12-08 cites.
+* Letters. Lean `y`, the hidden variable of Example B, is the paper's `z`. In Example C, Lean
+  `κ, κ'` are the paper's `μ, μ'`. In Example A, Lean `ε₀` is the paper's linear rate `μ`
+  (renamed in the paper on 2026-12-08, where `ε` is `1/γ`); no Lean name was changed.
+* Cited by `notes/CHECKS.md` on 2026-12-08:
+  - `landau_marginal`, `landau_conditional_mean`: Example B (Appendix A.3), the exact reduction.
+  - `exampleC_scaling_invariants`: Example C (Appendix A.4), the four combinations.
+  - `const_on_fibre_iff_fderiv_comp_zero`, `comp_eq_zero_iff_range`: Lemma 1(a), (eq:slices), the
+    step on one slice. The parametrisation of the slice is a hypothesis here.
+  - `drift_deriv_gamma_noise`: Example A (Appendix A.2), the `γ`-derivative of the drift.
+  - `leaky_condition_number`, `leaky_condition_number_limit`: Proposition 4(ii) and its limit, in
+    the two-by-two case only (one reduced coefficient, one fibre direction, a scalar claim).
+* "Not formalised" above is as of 2026-11-20. Since then: the constant-rank local forms are in
+  `LocalFibres.lean` (`constantRank_normal_form`, `constantRank_local_fibres`,
+  `constantRank_sorting_germ`), and the condition number with a leak in matrix form is in
+  `ReductionHub.lean` and `LeakGeometry.lean`. What each of those covers is in its own header.
 -/
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Group.Integral

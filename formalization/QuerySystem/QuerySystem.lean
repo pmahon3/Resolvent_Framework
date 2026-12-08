@@ -52,6 +52,7 @@ import QuerySystem.FiniteAtomFoldKernel
 import QuerySystem.FullCycleAssemblyKernel
 import QuerySystem.InnerRegularity
 import QuerySystem.KernelClosureCalculus
+import QuerySystem.LeakGeometry
 import QuerySystem.LocalFibres
 import QuerySystem.MarczewskiTransport
 import QuerySystem.ODBCRegimes

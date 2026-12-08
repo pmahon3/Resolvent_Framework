@@ -79,8 +79,9 @@ version's sentences.
   is now Lemma 1(a), (eq:slices), which the proofs of Propositions 2 and 3 cite. Proposition 2's
   local statement is a display: the condition on a neighbourhood where `Dρ` has constant rank,
   and at the point alone where `[Dρ; Dg]` has constant rank too (T3). The sentences quoted above
-  are worded differently there. Of the three counterexamples listed under "Not checked", only
-  `f(c) = c + c² sin(1/c)` was found in the paper by search on 2026-12-08.
+  are worded differently there. The three counterexamples listed under "Not checked" are all in
+  the paper of 2026-12-08: `g = θ₂²` with binding function `θ₁` now follows Lemma 1 (§1.4), and
+  `c ↦ c³` and `f(c) = c + c² sin(1/c)` are in the Remark of §3.
 * The constant rank theorem. "Not in this Mathlib" above is as of 2026-12-01. Since 2026-12-07
   `LocalFibres.lean` proves it for C¹ maps between normed spaces (`constantRank_normal_form`)
   and the sorting on a neighbourhood with no chart assumed (`constantRank_local_fibres`,

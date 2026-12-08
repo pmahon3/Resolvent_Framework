@@ -5,10 +5,19 @@ step "Locally" of Proposition 2 of `…/paper/core.tex` (label `prop:target`) ta
 constant rank theorem. Record of this file:
 `~/Research/Statistics/identification-through-reduction/notes/LEAN_LOCAL_FIBRES_2026-12-07.md`.
 
+Extended 2026-12-07, later the same day (Parts C, D, E). Part C: the constant rank theorems no
+longer ask for a finite-dimensional target. The target may be any real normed space, provided the
+ranges of the derivative are finite-dimensional near the point; so a map from a finite-dimensional
+space into `L²` is covered. Part D states the result for the form `4 ⟪Ds v, Ds w⟫` of a map `s`
+into an inner product space (the shape of the Fisher information of a root density, hub item
+H7 joined to H5; see "What Part D covers" for what is not identified). Part E: maps whose
+derivatives have the same kernels have the same local fibres, and two points of one local fibre
+are joined by a curve in it.
+
 No project file is imported and no definition is introduced. Nothing here is new mathematics.
 Credits. The implicit function theorem is Mathlib's. The constant rank theorem is as in
-J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Thm 4.12; Part B proves it for C¹ maps
-between normed spaces, by reduction to the submersion case.
+J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Thm 4.12; Parts B and C prove it for C¹
+maps between normed spaces, by reduction to the submersion case.
 
 What was found in this Mathlib, and what is used.
 * Used. The implicit function theorem for a strictly differentiable map with surjective
@@ -19,19 +28,28 @@ What was found in this Mathlib, and what is used.
   `ContDiffAt.hasStrictFDerivAt` (C¹ gives strict differentiability).
   `OpenPartialHomeomorph.contDiffAt_symm` (the inverse of a C¹ chart is C¹ where the derivative is
   invertible) and `ContDiffAt.eventually`. `OpenPartialHomeomorph.restrOpen`. The mean value
-  inequality on a convex set, `Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le`. In Part B:
+  inequality on a convex set, `Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le`. In Parts B
+  and C:
   `Submodule.ClosedComplemented.of_finiteDimensional` (a finite-dimensional subspace has a
-  continuous projection), `LinearMap.injective_iff_surjective_of_finrank_eq_finrank`, and for B3
-  the inverse function theorem for C¹ maps, `ContDiffAt.toOpenPartialHomeomorph`, with
-  `ContinuousLinearMap.projKerOfRightInverse` and `LinearMap.linearEquivOfInjective`.
+  continuous projection), `LinearMap.injective_iff_surjective_of_finrank_eq_finrank`, and for C4
+  (so for B3) the inverse function theorem for C¹ maps, `ContDiffAt.toOpenPartialHomeomorph`, with
+  `ContinuousLinearMap.projKerOfRightInverse`, `ContinuousLinearEquiv.equivOfRightInverse` and
+  `ContinuousLinearEquiv.skewProd`. In Parts D and E: `inner_self_eq_zero`,
+  `LinearMap.quotKerEquivRange`, `Submodule.quotEquivOfEq`, `Convex.add_smul_sub_mem`,
+  `Matrix.rank` (by definition the `finrank` of the range of `M.mulVecLin`) and
+  `LinearMap.finrank_range_add_finrank_ker`.
 * Not there. No constant rank theorem and nothing on submersions between normed spaces.
   `Mathlib/Geometry/Manifold/Immersion.lean` defines an immersion of manifolds by the existence of
   charts in which the map is `u ↦ (u, 0)`; it does not derive such charts from the derivative.
-* `exists_chart`, `constantRank_reduction` and `constantRank_normal_form` are compiled under
-  `set_option backward.isDefEq.respectTransparency false`, as Mathlib's own statements about the
+* `exists_chart`, `constantFiniteRank_reduction` and `constantFiniteRank_normal_form` are
+  compiled under `set_option backward.isDefEq.respectTransparency false`, as Mathlib's own
+  statements about the
   implicit-function chart are (`Mathlib/Analysis/Calculus/Implicit.lean`). Observed without it:
-  `exists_chart` does not find `CompleteSpace` on the kernel, `constantRank_reduction` does not
-  find `ContinuousSMul ℝ` on the range, and a rewrite fails in `constantRank_normal_form`. The
+  `exists_chart` does not find `CompleteSpace` on the kernel (observed before the extension,
+  not re-tested), `constantFiniteRank_reduction` does not find `ContinuousSMul ℝ` on the range,
+  and a rewrite fails in `constantFiniteRank_normal_form` (both re-observed after the
+  extension; the two corollaries `constantRank_reduction` and `constantRank_normal_form`, which
+  carried the option before, compile without it). The
   cause was not traced further (a guess: the subspace carries its topology as a subtype in some
   Mathlib statements and from its norm in others). The option acts on elaboration; the kernel
   checks the proofs as usual.
@@ -102,9 +120,12 @@ Setting of Part B. `E` a real Banach space, `F` finite-dimensional; `f : E → F
 (`∀ᶠ x in 𝓝 x₀`). `(fderiv ℝ f x₀).range` is the range of the derivative at `x₀`, a subspace of
 `F` used as a type; `π` is a continuous linear map from `F` onto it that fixes it.
 
-Part B, constant rank (section `ConstantRank`).
-* `ker_comp_eq_ker_of_finrank` (linear algebra): if `π ∘ L` is onto `R` and the range of `L` has
-  the dimension of `R`, then `ker (π ∘ L) = ker L`.
+Part B, constant rank (sections `ConstantRank`, `NormalForm`). Since the extension the five
+statements `constantRank_reduction`, `constantRank_factor`, `constantRank_local_fibres`,
+`constantRank_sorting_germ` and `constantRank_normal_form` are unchanged word for word, and each
+is now derived from the Part C theorem of the same ending (`constantFiniteRank_…`), with `hfin`
+supplied by `F` finite-dimensional. The linear algebra lemma `ker_comp_eq_ker_of_finrank` is
+listed under Part C.
 * `constantRank_reduction` (B1 with its chart). For every neighbourhood `s` of `x₀` there are `π`
   as above and a chart `e` of the submersion `π ∘ f` as in A1, with `x₀ ∈ e.source ⊆ s`, such
   that at every point of the source `f` is C¹ of rank `r` and
@@ -131,10 +152,11 @@ Part B, constant rank (section `ConstantRank`).
 
 What Part B covers and what it does not.
 * The route. The specification sketched: split `E` and `F`, invert `x ↦ (π (f x), π_K x)`, show
-  that `f ∘ φ⁻¹` does not depend on the kernel variable. The Lean proof is that argument through
-  Part A: `π ∘ f` is a submersion at `x₀`; on its chart domain constant rank gives
-  `ker D(π ∘ f) = ker Df` (`π` maps the range of `Df(x)` onto a space of the same dimension, so
-  injectively); then A3 (→) with `g := f` says `f` is constant on the fibres of `π ∘ f`.
+  that `f ∘ φ⁻¹` does not depend on the kernel variable. The Lean proof (now carried out in
+  Part C) is that argument through Part A: `π ∘ f` is a submersion at `x₀`; on its chart domain
+  constant rank gives `ker D(π ∘ f) = ker Df` (`π` maps the range of `Df(x)` onto a space of
+  the same dimension, so injectively); then A3 (→) with `g := f` says `f` is constant on the
+  fibres of `π ∘ f`.
   Rank–nullity in `E` is not used, so `E` need not be finite-dimensional.
 * Totalised operations. `Module.finrank` is `0` on a space of infinite dimension: excluded, `F`
   is finite-dimensional. Each `fderiv ℝ f x` and `fderiv ℝ (π ∘ f) x` is taken where `f` is C¹:
@@ -158,17 +180,198 @@ What Part B covers and what it does not.
   parameters; here `f` is that `ρ`, and "locally identified" is read as constant on the fibres of
   `f` within a neighbourhood.
 
+Setting of Part C (added 2026-12-07). `E` a real Banach space, `F` any real normed space: not
+assumed finite-dimensional, and assumed complete in C4 only. `f : E → F` with `ContDiffAt ℝ 1 f x₀`
+and, for all `x` near `x₀`, the range of `fderiv ℝ f x` finite-dimensional (`hfin`) and
+`Module.finrank ℝ (fderiv ℝ f x).range = r` (`hrank`). `π` is a continuous linear map from `F` onto
+the range of `fderiv ℝ f x₀` that fixes it.
+
+Part C, constant finite rank into any normed space (section `ConstantFiniteRank`). The proofs
+that were Part B's are here.
+* `ker_comp_eq_ker_of_finrank` (linear algebra): if `π ∘ L` is onto `R`, and the range of `L` is
+  finite-dimensional of the dimension of `R`, then `ker (π ∘ L) = ker L`. Statement changed in
+  place by the extension: `[FiniteDimensional ℝ F]` became `[FiniteDimensional ℝ L.range]`. For
+  `F` finite-dimensional Lean supplies the new hypothesis itself, so the earlier statement is
+  an instance of this one.
+* `finiteDimensional_range_of_finrank_pos`: for `r ≥ 1`, `hrank` gives `hfin`.
+* `constantFiniteRank_reduction` (C1 with its chart). As `constantRank_reduction`, for any normed
+  `F`, with `hfin` added. On the source of the chart `f` is C¹ with range of `Df` finite-dimensional
+  of dimension `r`, `ker D(π ∘ f) = ker Df`, and `f` takes one value on each fibre of `π ∘ f`.
+* `constantFiniteRank_factor` (C1). `f x = Ft (π (f x))` on an open `V ∋ x₀`, `D(π ∘ f)(x)` onto
+  and `ker D(π ∘ f)(x) = ker Df(x)` for `x ∈ V`; `Ft u = f (e.symm (u, 0))` is C¹ at each point of
+  `π (f '' V)`. So `f` factors near `x₀` through the submersion `π ∘ f`, which has the same
+  kernels and a finite-dimensional target.
+* `constantFiniteRank_local_fibres` (C2). For every neighbourhood `s` of `x₀` there is an open `V`
+  with `x₀ ∈ V ⊆ s` on which `f` is C¹ of finite rank `r`, and: each `{x ∈ V | f x = c}`, `c : F`,
+  is preconnected; for every `G` and `g : E → G` differentiable on `V`, `Dg` vanishes on `ker Df`
+  at every point of `V` iff `g` is constant on the fibres of `f` in `V`, and then `g = g' ∘ f` on
+  `V` with `g' : F → G` differentiable at each point of `f '' V`; and for `x ∈ V`, `Df(x) v = 0`
+  iff `v` is the velocity at `0` of a curve through `x` that stays in the fibre of `f` for `t`
+  near `0`.
+* `constantFiniteRank_sorting_germ` (C3; H5's sentence for an infinite-dimensional target). For
+  `g` differentiable near `x₀`: `Dg` vanishes on `ker Df` at every point near `x₀` iff `g` is
+  constant on the fibres of `f` within some neighbourhood of `x₀`.
+* `constantFiniteRank_normal_form` (C4; section `NormalFormBanach`). As `constantRank_normal_form`
+  (B3), for `F` a Banach space, with `hfin` added: charts `φ` of `E` at `x₀` and `ψ` of `F` at
+  `f x₀` with `ψ (f (φ.symm p)) = (p.1, 0)` on the target of `φ`. This one theorem assumes `F`
+  complete (the inverse function theorem is applied in `F`). The derivative of `ψ` at `f x₀` is
+  inverted explicitly (`h ↦ (π h, q h)` followed by a shear), where B3 counted dimensions.
+
+What Part C covers and what it does not.
+* Dimension. `E` complete (used: the implicit function theorem for `π ∘ f`). `F` any normed space;
+  completeness of `F` is used in C4 only. `G` arbitrary. The case "`E` finite-dimensional, `F`
+  Banach" is the instance `hfin := .of_forall fun _ => inferInstance` (the range of a linear map on
+  a finite-dimensional space is finite-dimensional) with `haveI := FiniteDimensional.complete ℝ E`;
+  there is no separate theorem for it.
+* Why the target may be infinite-dimensional. Only the ranges matter. The range of `Df(x₀)` is
+  finite-dimensional, so it has a continuous projection `π` (Hahn–Banach:
+  `Submodule.ClosedComplemented.of_finiteDimensional`); `π ∘ f` has a finite-dimensional target
+  and Part A applies to it; the rest is the kernel equality and A3 (→) with `g := f`.
+* `hfin` and the totalised `finrank`. `Module.finrank` is `0` on a space of infinite dimension;
+  `hfin` excludes that default, and each per-point clause "C¹ of rank `r` on `V`" repeats the
+  finite-dimensionality. For `r ≥ 1`, `hfin` follows from `hrank`
+  (`finiteDimensional_range_of_finrank_pos`). For `r = 0` it cannot be dropped.
+  ⟦HAND, unverified⟧ On `E = F = ℝ² × ℓ²` let `f (x, y, z) = (x, y², z)` and `g (x, y, z) = y³`.
+  Every range of `Df` contains `0 × 0 × ℓ²`, so `finrank = 0` at every point. `Dg = 3y² dy`
+  vanishes on `ker Df` at every point (`ker Df` is `0` for `y ≠ 0` and the `y`-axis for
+  `y = 0`). But `f (x, y, z) = f (x, −y, z)` and `g` takes two values there. With `hfin`, the
+  case `r = 0` says `Df = 0` near `x₀`.
+* Regularity C¹ for `f`, differentiability for `g`; each `fderiv ℝ f x` is taken where `f` is C¹
+  (near `x₀` by `hf`, on `V` by the per-point clause), each `fderiv ℝ g x` where `g` is
+  differentiable. The curve is given with `HasDerivAt`.
+* The `V` of each theorem has its own `∃`; one `V` for all is what
+  `constantFiniteRank_reduction` gives.
+* Nothing global. A chart on the side of `F` is in C4 only, and C4 has the limits listed for B3
+  ("B3 against Lee's theorem" above): C¹, `ψ` and `ψ.symm` C¹ at the base points, model spaces
+  `range Df(x₀)`, `ker D(π ∘ f)(x₀)`, `ker π` (the last now infinite-dimensional in general).
+
+Setting of Part D (added 2026-12-07). `E` a real normed space, finite-dimensional from D2 on;
+`H` a real inner product space; `s : E → H`. `⟪x, y⟫_ℝ` is the inner product of `H`. The
+information form at `θ` is the expression `4 * ⟪fderiv ℝ s θ v, fderiv ℝ s θ w⟫_ℝ`, written out
+in every statement: no definition and no notation is introduced for it.
+
+Part D, the information form (section `Information`).
+* `information_null_iff` (D1): `4 * ⟪Ds(θ) v, Ds(θ) v⟫ = 0 ↔ Ds(θ) v = 0`.
+  `information_radical_iff`: `(∀ w, 4 * ⟪Ds(θ) v, Ds(θ) w⟫ = 0) ↔ Ds(θ) v = 0`. So the null
+  vectors of the form, in either sense, are the kernel of `Ds(θ)`. No hypothesis on `s` or `θ`.
+* `information_sorting_germ` (D2, the headline). `s` C¹ at `θ₀`, the rank of `Ds` equal to `r`
+  near `θ₀`, `g` differentiable near `θ₀`. Then `Dg` vanishes on the null vectors of the form at
+  every point near `θ₀` iff `g` is constant on the fibres of `s` within some neighbourhood of
+  `θ₀`. It is C3 with the null condition rewritten by D1.
+* `information_local_fibres` (D3). C2 for `s` with the null condition written on the form: on one
+  open `V` with `θ₀ ∈ V ⊆ U`, each `{x ∈ V | s x = c}` is preconnected; for `g` differentiable on
+  `V` the sorting equivalence holds and constancy on fibres gives `g = g' ∘ s` on `V`; and `v` is
+  a null vector of the form at `x ∈ V` iff it is the velocity at `0` of a curve through `x` that
+  stays in the fibre of `s` for `t` near `0`.
+* `information_same_fibres` (E1 for the form). `ρ : E → F` C¹ at `θ₀`, `F` any normed space. If
+  near `θ₀` the null vectors of the form are exactly the vectors killed by `Dρ`, then within some
+  neighbourhood of `θ₀`, `s x = s y ↔ ρ x = ρ y`.
+* `information_matrix_rank` (D4, linear algebra). For a continuous linear `L : E → H` and a basis
+  `b` of `E` indexed by a finite type: `Matrix.rank` of `(4 ⟪L bᵢ, L bⱼ⟫)` equals
+  `Module.finrank ℝ L.range`. `Matrix.rank M` is the dimension of the range of `v ↦ M *ᵥ v`.
+* `information_sorting_germ_of_matrix_rank` (D2 with the rank read on the information matrix).
+  `E` is finite-dimensional because it has the basis `b`; no separate hypothesis.
+* `information_fibre_path` (E2 for the form). Within an open `V ∋ θ₀` on which `s` is C¹ of rank
+  `r`, two parameters with the same `s` are joined by a curve `γ`, `γ 0 = x`, `γ 1 = y`, which at
+  every `t ∈ [0, 1]` is in `V` and in the fibre, is differentiable, and has `deriv γ t` a null
+  vector of the form at `γ t`.
+
+What Part D covers and what it does not.
+* `H` is an abstract inner product space. Nothing identifies it with `L²` of a measure, `s` with
+  a root density `θ ↦ √p_θ`, or the form with the Fisher information of a statistical model. No
+  measure, density or model appears in this file.
+* The hypothesis `ContDiffAt ℝ 1 s θ₀` is continuous differentiability of `s` as a map into `H`
+  near `θ₀`. Whether a given model's root density satisfies it is not addressed. It is not
+  differentiability in quadratic mean at the one point `θ₀`: it asks for a derivative at every
+  point near `θ₀`, continuous in the point.
+* Completeness of `H` is not assumed, because it is not used. `L²` is complete, so it is covered.
+* `E` is finite-dimensional in D2, D3, `information_same_fibres` and `information_fibre_path`
+  (a finite-dimensional parameter), and in D4 and `information_sorting_germ_of_matrix_rank`
+  through the basis `b`. Then every range of `Ds` is finite-dimensional, `Module.finrank` is a
+  true dimension, and Part C applies with `hfin` automatic. D1 needs nothing.
+* The rank hypothesis is on `Ds`: `Module.finrank ℝ (fderiv ℝ s x).range = r` for `x` near `θ₀`.
+  D4 moves it to the form for the germ theorem only: `information_sorting_germ_of_matrix_rank`
+  asks that the matrix `(4 ⟪Ds(x) bᵢ, Ds(x) bⱼ⟫)` in a basis `b` of `E` have rank `r` near `θ₀`.
+  D3, `information_same_fibres` and `information_fibre_path` keep the hypothesis on `Ds`;
+  `information_matrix_rank` converts.
+* Totalised `fderiv`. In D2, D3, `information_same_fibres`, `information_fibre_path` and
+  `information_sorting_germ_of_matrix_rank`, `Ds(x)` is a true derivative near `θ₀` by `hs` (on
+  `V` by the per-point clause of D3 and of `information_fibre_path`) and `Dg(x)` by `hg`. D1 is
+  stated for the totalised `fderiv` as it stands: where `s` is not differentiable both sides
+  read `0 = 0`. D4 is about a linear map `L`; no `fderiv` in it.
+* The factor `4` plays no role in any proof; it is there to match the information.
+* Gap to the sentence "where `s` is C¹ and rank `I` is constant near `θ₀`, the local fibres of
+  `s` are connected slices, and `g` is locally constant on them exactly when `Dg` vanishes on the
+  null space of `I` near `θ₀`". "Same law" is read as `s x = s y`. "Connected" is preconnected
+  (D3), within `V`. "Slices" is the chart of `constantFiniteRank_reduction`; it is not restated
+  for `s`. "Locally constant on them" is read as: one value on each fibre within a
+  neighbourhood.
+
+Part E (added 2026-12-07; sections `SameKernels`, `FibrePath`).
+* `finrank_range_eq_of_ker_eq` (linear algebra). Two continuous linear maps on `E` with the same
+  kernel have ranges of the same `finrank`, and if one range is finite-dimensional so is the
+  other (both ranges are linearly isomorphic to the quotient of `E` by the kernel).
+* `same_fibres_of_same_kernels` (E1). `E` a Banach space, `F₁`, `F₂` normed spaces; `f₁`, `f₂` C¹
+  at `x₀`; `f₁` of constant finite rank near `x₀`; `ker Df₁(x) = ker Df₂(x)` for `x` near `x₀`.
+  Then there is a neighbourhood `V` of `x₀` with `f₁ x = f₁ y ↔ f₂ x = f₂ y` for `x, y ∈ V`.
+* `chart_fibre_path` (E2 for any chart as in Part A, target `B₁ ×ˢ B₂` with `B₂` convex). Two
+  points `x`, `y` of the source with `ρ x = ρ y` are joined by `γ : ℝ → E` with `γ 0 = x`,
+  `γ 1 = y`, such that for every `t ∈ [0, 1]`: `γ t` is in the source, `ρ (γ t) = ρ x`, `γ` is
+  differentiable at `t`, and `Dρ(γ t) (deriv γ t) = 0`. `γ t = e.symm (ρ x, (1 − t) k_x + t k_y)`.
+* `submersion_fibre_path` (E2, submersion; `F` finite-dimensional) and
+  `constantFiniteRank_fibre_path` (E2, constant finite rank; `F` any normed space): an open
+  `V ∋ x₀` inside any given neighbourhood, on which the map is C¹ (of finite rank `r`), such
+  that any `x, y ∈ V` with the same value are joined by such a curve inside `V`.
+
+What Part E covers and what it does not.
+* E1 asks constant rank of `f₁` only. The specification asked it of both maps; for `f₂` it
+  follows from the equality of kernels (`finrank_range_eq_of_ker_eq`), so it is not a hypothesis.
+* Each direction is C3 with `g` the other map; `V` is the intersection of the two
+  neighbourhoods. The kernels are compared as subspaces of `E` (`Submodule ℝ E`), at points where
+  both maps are differentiable (near `x₀`, by `hf₁`, `hf₂`).
+* Not covered: that `f₂` factors through `f₁` by a C¹ map (C2 gives a map differentiable on the
+  image); anything outside `V`.
+* E2. The curve is a function on all of `ℝ`, but everything is claimed for `t ∈ [0, 1]` only
+  (outside, `e.symm` is evaluated off the target). At `t = 0` and `t = 1` the derivative is
+  two-sided. `DifferentiableAt ℝ γ t` makes `deriv γ t` the true velocity, and the per-point
+  clause on `V` (for a chart: `he` and `hfst`) makes `Df(γ t)` a true derivative. `V` has its
+  own `∃` (it is the source of the chart of `constantFiniteRank_reduction`, as in C2, but the
+  statements do not say so). The converse, that a curve with velocity in `ker Df` stays in a
+  fibre, is H4: `ReductionHub.const_along_null_curve`. Together ⟦HAND⟧: within `V`, the fibre
+  through `x` is the set of points reached from `x` along such curves inside `V`. That sentence
+  is not a Lean theorem. No vector field, flow or orbit of a group appears; "leaves lie in
+  orbits" is read as the existence of the curve.
+
 Statements adjusted against the specification, and why.
 * A5: the curve is differentiable at `0` and near `0`, not on all of `ℝ` (it is defined through
   the chart).
 * The kernel and the range are written `(fderiv ℝ ρ θ).ker` and `(fderiv ℝ f x).range`, which
   are `LinearMap.ker` and `LinearMap.range` of the underlying linear map.
 * A1 to A5 share one `U` in `submersion_local_fibres`; A2 to A5 are also stated for any chart.
-* Every existence statement but B3 takes a neighbourhood `s` and puts `U` (or `V`) inside it.
+* Every existence statement but B3 (and C4) takes a neighbourhood `s` and puts `U` (or `V`)
+  inside it.
   This is what turns "on the one open set constructed" into the paper's "on a neighbourhood"
   (the two `…_sorting_germ` theorems).
 * Generality: `E` Banach, not finite-dimensional; `G` any real normed space.
 Nothing in the specification was found false. No hypothesis had to be added.
+
+The extension against its specification (Parts C to E).
+* Part C was asked for `E` finite-dimensional and `F` a Banach space. It is proved for `E` a
+  Banach space and `F` any normed space, with the ranges finite-dimensional near `x₀` (`hfin`),
+  as the specification allowed. Completeness of `F` is assumed in C4 only; C1 to C3 do not use
+  it.
+* The existing theorems were not restated: the five of Part B keep their statements and are now
+  corollaries of new theorems `constantFiniteRank_…`; `ker_comp_eq_ker_of_finrank` alone was
+  generalised in place.
+* Part D was asked for a Hilbert space `H`. Completeness of `H` is not assumed. No definition
+  and no notation was introduced for the information form.
+* Added beyond the specification: `information_radical_iff`, `information_same_fibres`,
+  `information_fibre_path`, `information_sorting_germ_of_matrix_rank`,
+  `finiteDimensional_range_of_finrank_pos`, `finrank_range_eq_of_ker_eq`, `chart_fibre_path`.
+* E1 was asked with both maps of constant rank; it is proved with that hypothesis on one map.
+* D4 is done for the Gram matrix in a basis, and carried into D2 only.
+* C4 is done, for `F` complete. E2 is done; the curve is claimed on `[0, 1]`, with two-sided
+  derivatives there.
 
 Unused hypotheses: the compile reports none.
 
@@ -185,6 +388,11 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Analysis.Normed.Module.Complemented
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
 set_option autoImplicit false
 
@@ -620,16 +828,17 @@ theorem submersion_sorting_germ {G : Type*} [NormedAddCommGroup G] [NormedSpace 
 
 end Submersion
 
-/-! ### Part B: constant rank, by reduction to Part A -/
+/-! ### Part C: constant finite rank into any normed space, by reduction to Part A -/
 
-section ConstantRank
+section ConstantFiniteRank
 
-/-- **Linear algebra for B1.** If `π ∘ L` is onto `R` and the range of `L` has the dimension of
-`R`, then `π ∘ L` and `L` have the same kernel. -/
+/-- **Linear algebra for B1 and C1.** If `π ∘ L` is onto `R`, the range of `L` is
+finite-dimensional and has the dimension of `R`, then `π ∘ L` and `L` have the same kernel. -/
 theorem ker_comp_eq_ker_of_finrank {E F R : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup R] [NormedSpace ℝ R] [FiniteDimensional ℝ R]
-    (L : E →L[ℝ] F) (π : F →L[ℝ] R) (hsurj : Function.Surjective (π.comp L))
+    (L : E →L[ℝ] F) [FiniteDimensional ℝ L.range] (π : F →L[ℝ] R)
+    (hsurj : Function.Surjective (π.comp L))
     (hrank : Module.finrank ℝ L.range = Module.finrank ℝ R) :
     (π.comp L).ker = L.ker := by
   ext v
@@ -650,15 +859,25 @@ theorem ker_comp_eq_ker_of_finrank {E F R : Type*} [NormedAddCommGroup E] [Norme
     rw [hv, map_zero]
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+omit [CompleteSpace E] in
+/-- **When `hfin` is automatic.** If the rank is `r ≥ 1` near `x₀`, the ranges are
+finite-dimensional near `x₀`: a space whose `finrank` is positive is finite-dimensional. -/
+theorem finiteDimensional_range_of_finrank_pos (f : E → F) (x₀ : E) (r : ℕ)
+    (hr : 0 < r) (hrank : ∀ᶠ x in 𝓝 x₀, Module.finrank ℝ (fderiv ℝ f x).range = r) :
+    ∀ᶠ x in 𝓝 x₀, FiniteDimensional ℝ (fderiv ℝ f x).range :=
+  hrank.mono fun _ hx => Module.finite_of_finrank_pos (hx ▸ hr)
 
 set_option backward.isDefEq.respectTransparency false in
-/-- **B1 with its chart.** `f` is C¹ near `x₀` and the rank of `Df` is `r` near `x₀`. Then there
-are a continuous projection `π` of `F` onto the range of `Df(x₀)` and a chart `e` for the
-submersion `π ∘ f`, as in `exists_chart`, with source inside any given neighbourhood `s` of `x₀`,
-such that on the source: `f` is C¹ of rank `r`, `π ∘ f` and `f` have the same kernel of the
-derivative, and `f` takes one value on each fibre of `π ∘ f`. -/
-theorem constantRank_reduction (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiffAt ℝ 1 f x₀)
+/-- **C1 with its chart.** `f` is C¹ near `x₀` and, near `x₀`, the range of `Df` is
+finite-dimensional of dimension `r`. Then there are a continuous projection `π` of `F` onto the
+range of `Df(x₀)` and a chart `e` for the submersion `π ∘ f`, as in `exists_chart`, with source
+inside any given neighbourhood `s` of `x₀`, such that on the source: `f` is C¹ of finite rank
+`r`, `π ∘ f` and `f` have the same kernel of the derivative, and `f` takes one value on each
+fibre of `π ∘ f`. -/
+theorem constantFiniteRank_reduction (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiffAt ℝ 1 f x₀)
+    (hfin : ∀ᶠ x in 𝓝 x₀, FiniteDimensional ℝ (fderiv ℝ f x).range)
     (hrank : ∀ᶠ x in 𝓝 x₀, Module.finrank ℝ (fderiv ℝ f x).range = r)
     (s : Set E) (hs : s ∈ 𝓝 x₀) :
     ∃ (π : F →L[ℝ] (fderiv ℝ f x₀).range)
@@ -667,11 +886,13 @@ theorem constantRank_reduction (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiff
       (∀ y : (fderiv ℝ f x₀).range, π y = y) ∧ 0 < δ ∧ x₀ ∈ e.source ∧ e.source ⊆ s ∧
       e.target = ball (π (f x₀)) δ ×ˢ ball (0 : (fderiv ℝ (π ∘ f) x₀).ker) δ ∧
       (∀ x, (e x).1 = π (f x)) ∧
-      (∀ x ∈ e.source, ContDiffAt ℝ 1 f x ∧ Module.finrank ℝ (fderiv ℝ f x).range = r) ∧
+      (∀ x ∈ e.source, ContDiffAt ℝ 1 f x ∧ FiniteDimensional ℝ (fderiv ℝ f x).range ∧
+        Module.finrank ℝ (fderiv ℝ f x).range = r) ∧
       (∀ x ∈ e.source, ContDiffAt ℝ 1 e x) ∧
       (∀ p ∈ e.target, ContDiffAt ℝ 1 e.symm p) ∧
       (∀ x ∈ e.source, (fderiv ℝ (π ∘ f) x).ker = (fderiv ℝ f x).ker) ∧
       (∀ x ∈ e.source, ∀ y ∈ e.source, π (f x) = π (f y) → f x = f y) := by
+  haveI hfin₀ : FiniteDimensional ℝ (fderiv ℝ f x₀).range := hfin.self_of_nhds
   obtain ⟨π, hπ⟩ := Submodule.ClosedComplemented.of_finiteDimensional (fderiv ℝ f x₀).range
   have hr0 : Module.finrank ℝ (fderiv ℝ f x₀).range = r := hrank.self_of_nhds
   have hπf : ContDiffAt ℝ 1 (π ∘ f) x₀ := π.contDiff.contDiffAt.comp x₀ hf
@@ -685,8 +906,9 @@ theorem constantRank_reduction (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiff
     have hv' : fderiv ℝ f x₀ v = (u : F) := hv
     rw [ContinuousLinearMap.comp_apply, hv']
     exact hπ u
-  have hs' : s ∩ {x | ContDiffAt ℝ 1 f x ∧ Module.finrank ℝ (fderiv ℝ f x).range = r} ∈ 𝓝 x₀ :=
-    inter_mem hs ((hf.eventually (by simp)).and hrank)
+  have hs' : s ∩ {x | ContDiffAt ℝ 1 f x ∧ FiniteDimensional ℝ (fderiv ℝ f x).range ∧
+      Module.finrank ℝ (fderiv ℝ f x).range = r} ∈ 𝓝 x₀ :=
+    inter_mem hs ((hf.eventually (by simp)).and (hfin.and hrank))
   obtain ⟨e, δ, hδ, hx₀, hsub, htgt, -, hfst, -, heU, hesymmU⟩ :=
     exists_chart (π ∘ f) x₀ hπf hsurj₀ _ hs'
   have hfst' : ∀ x ∈ e.source, (e x).1 = (π ∘ f) x := fun x _ => hfst x
@@ -698,10 +920,11 @@ theorem constantRank_reduction (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiff
     (hsub hx).2.1.differentiableAt one_ne_zero
   have hker : ∀ x ∈ e.source, (fderiv ℝ (π ∘ f) x).ker = (fderiv ℝ f x).ker := by
     intro x hx
+    haveI hfinx : FiniteDimensional ℝ (fderiv ℝ f x).range := (hsub hx).2.2.1
     have hsx : Function.Surjective (fderiv ℝ (π ∘ f) x) :=
       chart_fderiv_rho_surjective (π ∘ f) e hfst' he hesymm hx
     rw [hfd x (hfU x hx)] at hsx ⊢
-    exact ker_comp_eq_ker_of_finrank (fderiv ℝ f x) π hsx ((hsub hx).2.2.trans hr0.symm)
+    exact ker_comp_eq_ker_of_finrank (fderiv ℝ f x) π hsx ((hsub hx).2.2.2.trans hr0.symm)
   refine ⟨π, e, δ, hπ, hδ, hx₀, fun x hx => (hsub hx).1, htgt, hfst,
     fun x hx => (hsub hx).2, heU, hesymmU, hker, ?_⟩
   refine chart_const_on_fibres_of_null (π ∘ f) e hfst' _ _ htgt (convex_ball 0 δ) he hesymm f
@@ -711,11 +934,13 @@ theorem constantRank_reduction (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiff
   rw [hker x hx] at hmem
   exact hmem
 
-/-- **B1, the heart of the constant rank theorem.** There are a continuous projection `π` of `F`
-onto the range of `Df(x₀)`, an open `V ∋ x₀` inside any given neighbourhood `s`, and `Ft` with
-`f = Ft ∘ π ∘ f` on `V`, such that at every point of `V` the derivative of `π ∘ f` is onto and
-has the kernel of `Df`. `Ft` is C¹ at each point of `π (f '' V)`. -/
-theorem constantRank_factor (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiffAt ℝ 1 f x₀)
+/-- **C1, the heart of the constant rank theorem, for any normed target.** There are a
+continuous projection `π` of `F` onto the range of `Df(x₀)`, an open `V ∋ x₀` inside any given
+neighbourhood `s`, and `Ft` with `f = Ft ∘ π ∘ f` on `V`, such that at every point of `V` the
+derivative of `π ∘ f` is onto and has the kernel of `Df`. `Ft` is C¹ at each point of
+`π (f '' V)`. -/
+theorem constantFiniteRank_factor (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiffAt ℝ 1 f x₀)
+    (hfin : ∀ᶠ x in 𝓝 x₀, FiniteDimensional ℝ (fderiv ℝ f x).range)
     (hrank : ∀ᶠ x in 𝓝 x₀, Module.finrank ℝ (fderiv ℝ f x).range = r)
     (s : Set E) (hs : s ∈ 𝓝 x₀) :
     ∃ (π : F →L[ℝ] (fderiv ℝ f x₀).range) (V : Set E) (Ft : (fderiv ℝ f x₀).range → F),
@@ -725,7 +950,7 @@ theorem constantRank_factor (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiffAt 
       (∀ x ∈ V, (fderiv ℝ (π ∘ f) x).ker = (fderiv ℝ f x).ker) ∧
       (∀ x ∈ V, ContDiffAt ℝ 1 Ft (π (f x))) := by
   obtain ⟨π, e, δ, hπ, hδ, hx₀, hsub, htgt, hfst, hfU, heU, hesymmU, hker, hconst⟩ :=
-    constantRank_reduction f x₀ r hf hrank s hs
+    constantFiniteRank_reduction f x₀ r hf hfin hrank s hs
   have hfst' : ∀ x ∈ e.source, (e x).1 = (π ∘ f) x := fun x _ => hfst x
   have he : ∀ x ∈ e.source, DifferentiableAt ℝ e x := fun x hx =>
     (heU x hx).differentiableAt one_ne_zero
@@ -747,12 +972,15 @@ theorem constantRank_factor (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiffAt 
       (hesymmU _ hp).comp (π (f x)) h1
     exact ((hfU _ (e.map_target hp)).1).comp (π (f x)) h2
 
-/-- **B2: A2 to A5 for a map of constant rank, on one neighbourhood.** -/
-theorem constantRank_local_fibres (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiffAt ℝ 1 f x₀)
+/-- **C2: A2 to A5 for a map of constant finite rank into any normed space, on one
+neighbourhood.** -/
+theorem constantFiniteRank_local_fibres (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiffAt ℝ 1 f x₀)
+    (hfin : ∀ᶠ x in 𝓝 x₀, FiniteDimensional ℝ (fderiv ℝ f x).range)
     (hrank : ∀ᶠ x in 𝓝 x₀, Module.finrank ℝ (fderiv ℝ f x).range = r)
     (s : Set E) (hs : s ∈ 𝓝 x₀) :
     ∃ V : Set E, IsOpen V ∧ x₀ ∈ V ∧ V ⊆ s ∧
-      (∀ x ∈ V, ContDiffAt ℝ 1 f x ∧ Module.finrank ℝ (fderiv ℝ f x).range = r) ∧
+      (∀ x ∈ V, ContDiffAt ℝ 1 f x ∧ FiniteDimensional ℝ (fderiv ℝ f x).range ∧
+        Module.finrank ℝ (fderiv ℝ f x).range = r) ∧
       (∀ c : F, IsPreconnected {x | x ∈ V ∧ f x = c}) ∧
       (∀ (G : Type*) [NormedAddCommGroup G] [NormedSpace ℝ G] (g : E → G),
         DifferentiableOn ℝ g V →
@@ -763,7 +991,7 @@ theorem constantRank_local_fibres (f : E → F) (x₀ : E) (r : ℕ) (hf : ContD
       (∀ x ∈ V, ∀ v : E, fderiv ℝ f x v = 0 ↔
         ∃ γ : ℝ → E, γ 0 = x ∧ HasDerivAt γ v 0 ∧ ∀ᶠ t in 𝓝 (0 : ℝ), f (γ t) = f x) := by
   obtain ⟨π, e, δ, -, hδ, hx₀, hsub, htgt, hfst, hfU, heU, hesymmU, hker, hconst⟩ :=
-    constantRank_reduction f x₀ r hf hrank s hs
+    constantFiniteRank_reduction f x₀ r hf hfin hrank s hs
   have hfst' : ∀ x ∈ e.source, (e x).1 = (π ∘ f) x := fun x _ => hfst x
   have he : ∀ x ∈ e.source, DifferentiableAt ℝ e x := fun x hx =>
     (heU x hx).differentiableAt one_ne_zero
@@ -834,6 +1062,98 @@ theorem constantRank_local_fibres (f : E → F) (x₀ : E) (r : ℕ) (hf : ContD
         filter_upwards [hγ] with t ht using ht
       exact h1.unique h2
 
+/-- **C3, the germ form.** For `f` of constant finite rank near `x₀`, into any normed space, and
+`g` differentiable near `x₀`: `Dg` vanishes on `ker Df` at every point near `x₀` iff `g` is
+constant on the fibres of `f` within some neighbourhood of `x₀`. -/
+theorem constantFiniteRank_sorting_germ {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiffAt ℝ 1 f x₀)
+    (hfin : ∀ᶠ x in 𝓝 x₀, FiniteDimensional ℝ (fderiv ℝ f x).range)
+    (hrank : ∀ᶠ x in 𝓝 x₀, Module.finrank ℝ (fderiv ℝ f x).range = r) (g : E → G)
+    (hg : ∀ᶠ x in 𝓝 x₀, DifferentiableAt ℝ g x) :
+    (∀ᶠ x in 𝓝 x₀, ∀ v, fderiv ℝ f x v = 0 → fderiv ℝ g x v = 0) ↔
+      (∃ V ∈ 𝓝 x₀, ∀ x ∈ V, ∀ y ∈ V, f x = f y → g x = g y) := by
+  constructor
+  · intro hnull
+    obtain ⟨V, hVo, hx₀, hsub, -, -, hsort, -⟩ :=
+      constantFiniteRank_local_fibres f x₀ r hf hfin hrank _ (hnull.and hg)
+    have hgV : DifferentiableOn ℝ g V := fun x hx => (hsub hx).2.differentiableWithinAt
+    exact ⟨V, hVo.mem_nhds hx₀, ((hsort G g hgV).1).mp fun x hx => (hsub hx).1⟩
+  · rintro ⟨V₁, hV₁, hconst⟩
+    obtain ⟨V, hVo, hx₀, hsub, -, -, hsort, -⟩ :=
+      constantFiniteRank_local_fibres f x₀ r hf hfin hrank (V₁ ∩ {x | DifferentiableAt ℝ g x})
+        (inter_mem hV₁ hg)
+    have hgV : DifferentiableOn ℝ g V := fun x hx => (hsub hx).2.differentiableWithinAt
+    have hnull := ((hsort G g hgV).1).mpr fun x hx y hy hxy =>
+      hconst x (hsub hx).1 y (hsub hy).1 hxy
+    exact eventually_of_mem (hVo.mem_nhds hx₀) hnull
+
+end ConstantFiniteRank
+
+/-! ### Part B: constant rank into a finite-dimensional space, as corollaries of Part C -/
+
+section ConstantRank
+
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+
+/-- **B1 with its chart.** `f` is C¹ near `x₀` and the rank of `Df` is `r` near `x₀`. Then there
+are a continuous projection `π` of `F` onto the range of `Df(x₀)` and a chart `e` for the
+submersion `π ∘ f`, as in `exists_chart`, with source inside any given neighbourhood `s` of `x₀`,
+such that on the source: `f` is C¹ of rank `r`, `π ∘ f` and `f` have the same kernel of the
+derivative, and `f` takes one value on each fibre of `π ∘ f`. -/
+theorem constantRank_reduction (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiffAt ℝ 1 f x₀)
+    (hrank : ∀ᶠ x in 𝓝 x₀, Module.finrank ℝ (fderiv ℝ f x).range = r)
+    (s : Set E) (hs : s ∈ 𝓝 x₀) :
+    ∃ (π : F →L[ℝ] (fderiv ℝ f x₀).range)
+      (e : OpenPartialHomeomorph E ((fderiv ℝ f x₀).range × (fderiv ℝ (π ∘ f) x₀).ker))
+      (δ : ℝ),
+      (∀ y : (fderiv ℝ f x₀).range, π y = y) ∧ 0 < δ ∧ x₀ ∈ e.source ∧ e.source ⊆ s ∧
+      e.target = ball (π (f x₀)) δ ×ˢ ball (0 : (fderiv ℝ (π ∘ f) x₀).ker) δ ∧
+      (∀ x, (e x).1 = π (f x)) ∧
+      (∀ x ∈ e.source, ContDiffAt ℝ 1 f x ∧ Module.finrank ℝ (fderiv ℝ f x).range = r) ∧
+      (∀ x ∈ e.source, ContDiffAt ℝ 1 e x) ∧
+      (∀ p ∈ e.target, ContDiffAt ℝ 1 e.symm p) ∧
+      (∀ x ∈ e.source, (fderiv ℝ (π ∘ f) x).ker = (fderiv ℝ f x).ker) ∧
+      (∀ x ∈ e.source, ∀ y ∈ e.source, π (f x) = π (f y) → f x = f y) := by
+  obtain ⟨π, e, δ, hπ, hδ, hx₀, hsub, htgt, hfst, hfU, heU, hesymmU, hker, hconst⟩ :=
+    constantFiniteRank_reduction f x₀ r hf (.of_forall fun _ => inferInstance) hrank s hs
+  exact ⟨π, e, δ, hπ, hδ, hx₀, hsub, htgt, hfst, fun x hx => ⟨(hfU x hx).1, (hfU x hx).2.2⟩,
+    heU, hesymmU, hker, hconst⟩
+
+/-- **B1, the heart of the constant rank theorem.** There are a continuous projection `π` of `F`
+onto the range of `Df(x₀)`, an open `V ∋ x₀` inside any given neighbourhood `s`, and `Ft` with
+`f = Ft ∘ π ∘ f` on `V`, such that at every point of `V` the derivative of `π ∘ f` is onto and
+has the kernel of `Df`. `Ft` is C¹ at each point of `π (f '' V)`. -/
+theorem constantRank_factor (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiffAt ℝ 1 f x₀)
+    (hrank : ∀ᶠ x in 𝓝 x₀, Module.finrank ℝ (fderiv ℝ f x).range = r)
+    (s : Set E) (hs : s ∈ 𝓝 x₀) :
+    ∃ (π : F →L[ℝ] (fderiv ℝ f x₀).range) (V : Set E) (Ft : (fderiv ℝ f x₀).range → F),
+      (∀ y : (fderiv ℝ f x₀).range, π y = y) ∧ IsOpen V ∧ x₀ ∈ V ∧ V ⊆ s ∧
+      (∀ x ∈ V, f x = Ft (π (f x))) ∧
+      (∀ x ∈ V, Function.Surjective (fderiv ℝ (π ∘ f) x)) ∧
+      (∀ x ∈ V, (fderiv ℝ (π ∘ f) x).ker = (fderiv ℝ f x).ker) ∧
+      (∀ x ∈ V, ContDiffAt ℝ 1 Ft (π (f x))) :=
+  constantFiniteRank_factor f x₀ r hf (.of_forall fun _ => inferInstance) hrank s hs
+
+/-- **B2: A2 to A5 for a map of constant rank, on one neighbourhood.** -/
+theorem constantRank_local_fibres (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiffAt ℝ 1 f x₀)
+    (hrank : ∀ᶠ x in 𝓝 x₀, Module.finrank ℝ (fderiv ℝ f x).range = r)
+    (s : Set E) (hs : s ∈ 𝓝 x₀) :
+    ∃ V : Set E, IsOpen V ∧ x₀ ∈ V ∧ V ⊆ s ∧
+      (∀ x ∈ V, ContDiffAt ℝ 1 f x ∧ Module.finrank ℝ (fderiv ℝ f x).range = r) ∧
+      (∀ c : F, IsPreconnected {x | x ∈ V ∧ f x = c}) ∧
+      (∀ (G : Type*) [NormedAddCommGroup G] [NormedSpace ℝ G] (g : E → G),
+        DifferentiableOn ℝ g V →
+          ((∀ x ∈ V, ∀ v, fderiv ℝ f x v = 0 → fderiv ℝ g x v = 0) ↔
+            (∀ x ∈ V, ∀ y ∈ V, f x = f y → g x = g y)) ∧
+          ((∀ x ∈ V, ∀ y ∈ V, f x = f y → g x = g y) →
+            ∃ g' : F → G, (∀ x ∈ V, g x = g' (f x)) ∧ ∀ x ∈ V, DifferentiableAt ℝ g' (f x))) ∧
+      (∀ x ∈ V, ∀ v : E, fderiv ℝ f x v = 0 ↔
+        ∃ γ : ℝ → E, γ 0 = x ∧ HasDerivAt γ v 0 ∧ ∀ᶠ t in 𝓝 (0 : ℝ), f (γ t) = f x) := by
+  obtain ⟨V, hVo, hx₀, hsub, hfV, hconn, hsort, hcurve⟩ :=
+    constantFiniteRank_local_fibres f x₀ r hf (.of_forall fun _ => inferInstance) hrank s hs
+  exact ⟨V, hVo, hx₀, hsub, fun x hx => ⟨(hfV x hx).1, (hfV x hx).2.2⟩, hconn, hsort, hcurve⟩
+
 /-- **B2, A3 as the paper states it.** For `f` of constant rank near `x₀` and `g` differentiable
 near `x₀`: `Dg` vanishes on `ker Df` at every point near `x₀` iff `g` is constant on the fibres
 of `f` within some neighbourhood of `x₀`. -/
@@ -842,36 +1162,25 @@ theorem constantRank_sorting_germ {G : Type*} [NormedAddCommGroup G] [NormedSpac
     (hrank : ∀ᶠ x in 𝓝 x₀, Module.finrank ℝ (fderiv ℝ f x).range = r) (g : E → G)
     (hg : ∀ᶠ x in 𝓝 x₀, DifferentiableAt ℝ g x) :
     (∀ᶠ x in 𝓝 x₀, ∀ v, fderiv ℝ f x v = 0 → fderiv ℝ g x v = 0) ↔
-      (∃ V ∈ 𝓝 x₀, ∀ x ∈ V, ∀ y ∈ V, f x = f y → g x = g y) := by
-  constructor
-  · intro hnull
-    obtain ⟨V, hVo, hx₀, hsub, -, -, hsort, -⟩ :=
-      constantRank_local_fibres f x₀ r hf hrank _ (hnull.and hg)
-    have hgV : DifferentiableOn ℝ g V := fun x hx => (hsub hx).2.differentiableWithinAt
-    exact ⟨V, hVo.mem_nhds hx₀, ((hsort G g hgV).1).mp fun x hx => (hsub hx).1⟩
-  · rintro ⟨V₁, hV₁, hconst⟩
-    obtain ⟨V, hVo, hx₀, hsub, -, -, hsort, -⟩ :=
-      constantRank_local_fibres f x₀ r hf hrank (V₁ ∩ {x | DifferentiableAt ℝ g x})
-        (inter_mem hV₁ hg)
-    have hgV : DifferentiableOn ℝ g V := fun x hx => (hsub hx).2.differentiableWithinAt
-    have hnull := ((hsort G g hgV).1).mpr fun x hx y hy hxy =>
-      hconst x (hsub hx).1 y (hsub hy).1 hxy
-    exact eventually_of_mem (hVo.mem_nhds hx₀) hnull
+      (∃ V ∈ 𝓝 x₀, ∀ x ∈ V, ∀ y ∈ V, f x = f y → g x = g y) :=
+  constantFiniteRank_sorting_germ f x₀ r hf (.of_forall fun _ => inferInstance) hrank g hg
 
 end ConstantRank
 
-/-! ### Part B3: the normal form with a chart of `F` -/
+/-! ### Part C4: the normal form with a chart of `F`, for a Banach target -/
 
-section NormalForm
+section NormalFormBanach
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- **B3, the constant rank theorem in normal form** (Lee, Thm 4.12). There are a chart `φ` of
-`E` at `x₀` and a chart `ψ` of `F` at `f x₀`, with `f` mapping the source of `φ` into the source
-of `ψ`, such that `ψ ∘ f ∘ φ⁻¹` is `(u, k) ↦ (u, 0)` on the target of `φ`. -/
-theorem constantRank_normal_form (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiffAt ℝ 1 f x₀)
+/-- **C4, the constant rank theorem in normal form, for a Banach target.** `f` is C¹ near `x₀`
+and, near `x₀`, the range of `Df` is finite-dimensional of dimension `r`. There are a chart `φ`
+of `E` at `x₀` and a chart `ψ` of `F` at `f x₀`, with `f` mapping the source of `φ` into the
+source of `ψ`, such that `ψ ∘ f ∘ φ⁻¹` is `(u, k) ↦ (u, 0)` on the target of `φ`. -/
+theorem constantFiniteRank_normal_form (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiffAt ℝ 1 f x₀)
+    (hfin : ∀ᶠ x in 𝓝 x₀, FiniteDimensional ℝ (fderiv ℝ f x).range)
     (hrank : ∀ᶠ x in 𝓝 x₀, Module.finrank ℝ (fderiv ℝ f x).range = r) :
     ∃ (π : F →L[ℝ] (fderiv ℝ f x₀).range)
       (φ : OpenPartialHomeomorph E ((fderiv ℝ f x₀).range × (fderiv ℝ (π ∘ f) x₀).ker))
@@ -881,8 +1190,7 @@ theorem constantRank_normal_form (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDi
       ContDiffAt ℝ 1 ψ (f x₀) ∧ ContDiffAt ℝ 1 ψ.symm (ψ (f x₀)) ∧
       (∀ p ∈ φ.target, ψ (f (φ.symm p)) = (p.1, 0)) := by
   obtain ⟨π, e, δ, hπ, hδ, hx₀, -, htgt, hfst, hfU, heU, hesymmU, -, hconst⟩ :=
-    constantRank_reduction f x₀ r hf hrank univ univ_mem
-  haveI : CompleteSpace F := FiniteDimensional.complete ℝ F
+    constantFiniteRank_reduction f x₀ r hf hfin hrank univ univ_mem
   have hfst' : ∀ x ∈ e.source, (e x).1 = (π ∘ f) x := fun x _ => hfst x
   have hfac : ∀ x ∈ e.source, f x = f (e.symm (π (f x), 0)) :=
     chart_factorisation (π ∘ f) e hfst' _ _ htgt f (mem_ball_self hδ) hconst
@@ -906,28 +1214,16 @@ theorem constantRank_normal_form (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDi
   have hψcd : ContDiffAt ℝ 1 ψf (f x₀) :=
     π.contDiff.contDiffAt.prodMk (q.contDiff.contDiffAt.comp (f x₀)
       (contDiffAt_id.sub (hFt.comp (f x₀) π.contDiff.contDiffAt)))
-  have hTker : ∀ h : F, T h = 0 → h = 0 := by
-    intro h h0
-    have hπh : π h = 0 := by simpa [T] using congrArg Prod.fst h0
-    have hqh : q h = 0 := by
-      have h2 := congrArg Prod.snd h0
-      simpa [T, hπh] using h2
-    have hcoe : ((q h : π.ker) : F) = h - (fderiv ℝ f x₀).range.subtypeL (π h) :=
-      ContinuousLinearMap.coe_projKerOfRightInverse_apply π (fderiv ℝ f x₀).range.subtypeL hπ h
-    rw [hqh, hπh] at hcoe
-    simpa using hcoe.symm
-  have hTinj : Function.Injective T := (injective_iff_map_eq_zero T).mpr hTker
-  have hdim : Module.finrank ℝ F = Module.finrank ℝ ((fderiv ℝ f x₀).range × π.ker) := by
-    have hsurjπ : Function.Surjective π := fun u => ⟨u, hπ u⟩
-    have h1 := LinearMap.finrank_range_add_finrank_ker (π : F →ₗ[ℝ] (fderiv ℝ f x₀).range)
-    rw [LinearMap.range_eq_top.mpr hsurjπ, finrank_top] at h1
-    rw [Module.finrank_prod]
-    exact h1.symm
+  -- `T` is invertible: it is `h ↦ (π h, q h)` followed by the shear `(u, k) ↦ (u, k - q (A u))`
   let T' : F ≃L[ℝ] (fderiv ℝ f x₀).range × π.ker :=
-    ((T : F →ₗ[ℝ] (fderiv ℝ f x₀).range × π.ker).linearEquivOfInjective hTinj
-      hdim).toContinuousLinearEquiv
-  have hT' : (T' : F →L[ℝ] (fderiv ℝ f x₀).range × π.ker) = T :=
-    ContinuousLinearMap.ext fun h => rfl
+    (ContinuousLinearEquiv.equivOfRightInverse π (fderiv ℝ f x₀).range.subtypeL hπ).trans
+      ((ContinuousLinearEquiv.refl ℝ (fderiv ℝ f x₀).range).skewProd
+        (ContinuousLinearEquiv.refl ℝ π.ker) (-(q.comp A)))
+  have hT' : (T' : F →L[ℝ] (fderiv ℝ f x₀).range × π.ker) = T := by
+    refine ContinuousLinearMap.ext fun h => ?_
+    change (π h, q h + (-(q.comp A)) (π h)) = (π h, q (h - A (π h)))
+    rw [map_sub]
+    simp [sub_eq_add_neg]
   have hψfd' : HasFDerivAt ψf (T' : F →L[ℝ] (fderiv ℝ f x₀).range × π.ker) (f x₀) := by
     rw [hT']; exact hψfd
   let ψ : OpenPartialHomeomorph F ((fderiv ℝ f x₀).range × π.ker) :=
@@ -962,7 +1258,367 @@ theorem constantRank_normal_form (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDi
     change (π (f (e.symm p)), q (f (e.symm p) - Ft (π (f (e.symm p))))) = (p.1, 0)
     rw [hsub, map_zero, hπp]
 
+end NormalFormBanach
+
+/-! ### Part B3: the normal form for a finite-dimensional target, as a corollary of C4 -/
+
+section NormalForm
+
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+
+/-- **B3, the constant rank theorem in normal form** (Lee, Thm 4.12). There are a chart `φ` of
+`E` at `x₀` and a chart `ψ` of `F` at `f x₀`, with `f` mapping the source of `φ` into the source
+of `ψ`, such that `ψ ∘ f ∘ φ⁻¹` is `(u, k) ↦ (u, 0)` on the target of `φ`. -/
+theorem constantRank_normal_form (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiffAt ℝ 1 f x₀)
+    (hrank : ∀ᶠ x in 𝓝 x₀, Module.finrank ℝ (fderiv ℝ f x).range = r) :
+    ∃ (π : F →L[ℝ] (fderiv ℝ f x₀).range)
+      (φ : OpenPartialHomeomorph E ((fderiv ℝ f x₀).range × (fderiv ℝ (π ∘ f) x₀).ker))
+      (ψ : OpenPartialHomeomorph F ((fderiv ℝ f x₀).range × π.ker)),
+      x₀ ∈ φ.source ∧ f x₀ ∈ ψ.source ∧ (∀ x ∈ φ.source, f x ∈ ψ.source) ∧
+      (∀ x ∈ φ.source, ContDiffAt ℝ 1 φ x) ∧ (∀ p ∈ φ.target, ContDiffAt ℝ 1 φ.symm p) ∧
+      ContDiffAt ℝ 1 ψ (f x₀) ∧ ContDiffAt ℝ 1 ψ.symm (ψ (f x₀)) ∧
+      (∀ p ∈ φ.target, ψ (f (φ.symm p)) = (p.1, 0)) := by
+  haveI : CompleteSpace F := FiniteDimensional.complete ℝ F
+  exact constantFiniteRank_normal_form f x₀ r hf (.of_forall fun _ => inferInstance) hrank
+
 end NormalForm
+
+/-! ### Part E1: equal kernels of the derivatives give equal local fibres -/
+
+section SameKernels
+
+/-- **Linear algebra for E1.** Two linear maps on `E` with the same kernel have ranges of the
+same dimension, and if one range is finite-dimensional so is the other. -/
+theorem finrank_range_eq_of_ker_eq {E F₁ F₂ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F₁] [NormedSpace ℝ F₁] [NormedAddCommGroup F₂] [NormedSpace ℝ F₂]
+    (L₁ : E →L[ℝ] F₁) (L₂ : E →L[ℝ] F₂) (h : L₁.ker = L₂.ker) :
+    (FiniteDimensional ℝ L₁.range → FiniteDimensional ℝ L₂.range) ∧
+      Module.finrank ℝ L₂.range = Module.finrank ℝ L₁.range := by
+  let φ : L₁.range ≃ₗ[ℝ] L₂.range :=
+    (L₁ : E →ₗ[ℝ] F₁).quotKerEquivRange.symm.trans
+      ((Submodule.quotEquivOfEq _ _ h).trans (L₂ : E →ₗ[ℝ] F₂).quotKerEquivRange)
+  exact ⟨fun _ => Module.Finite.equiv φ, φ.finrank_eq.symm⟩
+
+variable {E F₁ F₂ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  [NormedAddCommGroup F₁] [NormedSpace ℝ F₁] [NormedAddCommGroup F₂] [NormedSpace ℝ F₂]
+
+/-- **E1, same kernels, same local fibres.** `f₁` and `f₂` are C¹ near `x₀`, `f₁` has constant
+finite rank near `x₀`, and `Df₁(x)`, `Df₂(x)` have the same kernel for `x` near `x₀`. Then on some
+neighbourhood of `x₀` two points have the same value of `f₁` iff they have the same value of
+`f₂`. -/
+theorem same_fibres_of_same_kernels (f₁ : E → F₁) (f₂ : E → F₂) (x₀ : E) (r : ℕ)
+    (hf₁ : ContDiffAt ℝ 1 f₁ x₀) (hf₂ : ContDiffAt ℝ 1 f₂ x₀)
+    (hfin : ∀ᶠ x in 𝓝 x₀, FiniteDimensional ℝ (fderiv ℝ f₁ x).range)
+    (hrank : ∀ᶠ x in 𝓝 x₀, Module.finrank ℝ (fderiv ℝ f₁ x).range = r)
+    (hker : ∀ᶠ x in 𝓝 x₀, (fderiv ℝ f₁ x).ker = (fderiv ℝ f₂ x).ker) :
+    ∃ V ∈ 𝓝 x₀, ∀ x ∈ V, ∀ y ∈ V, f₁ x = f₁ y ↔ f₂ x = f₂ y := by
+  have hfin₂ : ∀ᶠ x in 𝓝 x₀, FiniteDimensional ℝ (fderiv ℝ f₂ x).range := by
+    filter_upwards [hfin, hker] with x h1 h2 using (finrank_range_eq_of_ker_eq _ _ h2).1 h1
+  have hrank₂ : ∀ᶠ x in 𝓝 x₀, Module.finrank ℝ (fderiv ℝ f₂ x).range = r := by
+    filter_upwards [hrank, hker] with x h1 h2 using
+      ((finrank_range_eq_of_ker_eq _ _ h2).2).trans h1
+  have hd₁ : ∀ᶠ x in 𝓝 x₀, DifferentiableAt ℝ f₁ x :=
+    (hf₁.eventually (by simp)).mono fun x hx => hx.differentiableAt one_ne_zero
+  have hd₂ : ∀ᶠ x in 𝓝 x₀, DifferentiableAt ℝ f₂ x :=
+    (hf₂.eventually (by simp)).mono fun x hx => hx.differentiableAt one_ne_zero
+  obtain ⟨V₁, hV₁, h₁⟩ := (constantFiniteRank_sorting_germ f₁ x₀ r hf₁ hfin hrank f₂ hd₂).mp
+    (hker.mono fun x hx v hv => by
+      have hmem : v ∈ (fderiv ℝ f₁ x).ker := hv
+      rw [hx] at hmem
+      exact hmem)
+  obtain ⟨V₂, hV₂, h₂⟩ := (constantFiniteRank_sorting_germ f₂ x₀ r hf₂ hfin₂ hrank₂ f₁ hd₁).mp
+    (hker.mono fun x hx v hv => by
+      have hmem : v ∈ (fderiv ℝ f₂ x).ker := hv
+      rw [← hx] at hmem
+      exact hmem)
+  exact ⟨V₁ ∩ V₂, inter_mem hV₁ hV₂, fun x hx y hy =>
+    ⟨h₁ x hx.1 y hy.1, h₂ x hx.2 y hy.2⟩⟩
+
+end SameKernels
+
+/-! ### Part E2: two points of one local fibre are joined by a curve in the fibre -/
+
+section FibrePath
+
+/-- **E2 for a chart.** If the target is `B₁ ×ˢ B₂` with `B₂` convex, two points `x`, `y` of the
+source with `ρ x = ρ y` are joined by a curve `γ` with `γ 0 = x`, `γ 1 = y` which, at every time
+`t ∈ [0, 1]`, is in the source and in the fibre of `ρ` through `x`, is differentiable, and has
+velocity in the kernel of `Dρ`. -/
+theorem chart_fibre_path {E F K : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (ρ : E → F) (e : OpenPartialHomeomorph E (F × K))
+    (hfst : ∀ x ∈ e.source, (e x).1 = ρ x) (B₁ : Set F) (B₂ : Set K)
+    (htgt : e.target = B₁ ×ˢ B₂) (hB₂ : Convex ℝ B₂)
+    (he : ∀ x ∈ e.source, DifferentiableAt ℝ e x)
+    (hesymm : ∀ p ∈ e.target, DifferentiableAt ℝ e.symm p)
+    {x y : E} (hx : x ∈ e.source) (hy : y ∈ e.source) (hxy : ρ x = ρ y) :
+    ∃ γ : ℝ → E, γ 0 = x ∧ γ 1 = y ∧
+      ∀ t ∈ Icc (0 : ℝ) 1, γ t ∈ e.source ∧ ρ (γ t) = ρ x ∧ DifferentiableAt ℝ γ t ∧
+        fderiv ℝ ρ (γ t) (deriv γ t) = 0 := by
+  have hex : e x ∈ B₁ ×ˢ B₂ := htgt ▸ e.map_source hx
+  have hey : e y ∈ B₁ ×ˢ B₂ := htgt ▸ e.map_source hy
+  have hc1 : ρ x ∈ B₁ := by
+    have := hex.1
+    rwa [hfst x hx] at this
+  let p : ℝ → F × K := fun t => (ρ x, (e x).2 + t • ((e y).2 - (e x).2))
+  have hp : ∀ t : ℝ, HasDerivAt p ((0 : F), (e y).2 - (e x).2) t := by
+    intro t
+    have h1 : HasDerivAt (fun t : ℝ => (e x).2 + t • ((e y).2 - (e x).2))
+        ((e y).2 - (e x).2) t := by
+      have h := ((hasDerivAt_id t).smul_const ((e y).2 - (e x).2)).const_add (e x).2
+      simpa using h
+    exact (hasDerivAt_const t (ρ x)).prodMk h1
+  have hmem : ∀ t ∈ Icc (0 : ℝ) 1, p t ∈ e.target := by
+    intro t ht
+    rw [htgt]
+    exact ⟨hc1, hB₂.add_smul_sub_mem hex.2 hey.2 ht⟩
+  have hp0 : p 0 = e x := by
+    have h2 : (e x).2 + (0 : ℝ) • ((e y).2 - (e x).2) = (e x).2 := by simp
+    exact Prod.ext (hfst x hx).symm h2
+  have hp1 : p 1 = e y := by
+    have h2 : (e x).2 + (1 : ℝ) • ((e y).2 - (e x).2) = (e y).2 := by simp
+    exact Prod.ext (by rw [hfst y hy]; exact hxy) h2
+  refine ⟨fun t => e.symm (p t), ?_, ?_, ?_⟩
+  · change e.symm (p 0) = x
+    rw [hp0, e.left_inv hx]
+  · change e.symm (p 1) = y
+    rw [hp1, e.left_inv hy]
+  · intro t ht
+    have hpt := hmem t ht
+    have hγd : HasDerivAt (fun t => e.symm (p t))
+        (fderiv ℝ e.symm (p t) ((0 : F), (e y).2 - (e x).2)) t :=
+      (hesymm _ hpt).hasFDerivAt.comp_hasDerivAt t (hp t)
+    have hsrc : e.symm (p t) ∈ e.source := e.map_target hpt
+    refine ⟨hsrc, chart_rho_symm ρ e hfst hpt, hγd.differentiableAt, ?_⟩
+    have hev : ∀ᶠ t' in 𝓝 t, p t' ∈ e.target :=
+      (hp t).continuousAt.eventually (e.open_target.mem_nhds hpt)
+    have h1 : HasDerivAt (ρ ∘ fun t => e.symm (p t))
+        (fderiv ℝ ρ (e.symm (p t)) (deriv (fun t => e.symm (p t)) t)) t :=
+      (chart_hasFDerivAt_rho ρ e hfst he hsrc).differentiableAt.hasFDerivAt.comp_hasDerivAt t
+        hγd.differentiableAt.hasDerivAt
+    have h2 : HasDerivAt (ρ ∘ fun t => e.symm (p t)) (0 : F) t := by
+      refine (hasDerivAt_const t (ρ x)).congr_of_eventuallyEq ?_
+      filter_upwards [hev] with t' ht'
+      exact chart_rho_symm ρ e hfst ht'
+    exact h1.unique h2
+
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+/-- **E2 for a submersion.** Near a point where `Dρ` is onto, on an open set where `ρ` is C¹, two
+points with the same value of `ρ` are joined by a curve that stays in their fibre and whose
+velocity is in `ker Dρ` at every time of `[0, 1]`. -/
+theorem submersion_fibre_path [FiniteDimensional ℝ F] (ρ : E → F) (θ : E)
+    (hρ : ContDiffAt ℝ 1 ρ θ) (hsurj : Function.Surjective (fderiv ℝ ρ θ))
+    (s : Set E) (hs : s ∈ 𝓝 θ) :
+    ∃ U : Set E, IsOpen U ∧ θ ∈ U ∧ U ⊆ s ∧ (∀ x ∈ U, ContDiffAt ℝ 1 ρ x) ∧
+      ∀ x ∈ U, ∀ y ∈ U, ρ x = ρ y →
+        ∃ γ : ℝ → E, γ 0 = x ∧ γ 1 = y ∧
+          ∀ t ∈ Icc (0 : ℝ) 1, γ t ∈ U ∧ ρ (γ t) = ρ x ∧ DifferentiableAt ℝ γ t ∧
+            fderiv ℝ ρ (γ t) (deriv γ t) = 0 := by
+  obtain ⟨e, r, -, hθ, hsub, htgt, -, hfst, hρU, heU, hesymmU⟩ := exists_chart ρ θ hρ hsurj s hs
+  refine ⟨e.source, e.open_source, hθ, hsub, hρU, fun x hx y hy hxy => ?_⟩
+  exact chart_fibre_path ρ e (fun x _ => hfst x) _ _ htgt (convex_ball 0 r)
+    (fun x hx => (heU x hx).differentiableAt one_ne_zero)
+    (fun p hp => (hesymmU p hp).differentiableAt one_ne_zero) hx hy hxy
+
+/-- **E2 for constant finite rank.** Near a point where `f` has constant finite rank, on an open
+set where `f` is C¹ of rank `r`, two points with the same value of `f` are joined by a curve that
+stays in their fibre and whose velocity is in `ker Df` at every time of `[0, 1]`. -/
+theorem constantFiniteRank_fibre_path (f : E → F) (x₀ : E) (r : ℕ) (hf : ContDiffAt ℝ 1 f x₀)
+    (hfin : ∀ᶠ x in 𝓝 x₀, FiniteDimensional ℝ (fderiv ℝ f x).range)
+    (hrank : ∀ᶠ x in 𝓝 x₀, Module.finrank ℝ (fderiv ℝ f x).range = r)
+    (s : Set E) (hs : s ∈ 𝓝 x₀) :
+    ∃ V : Set E, IsOpen V ∧ x₀ ∈ V ∧ V ⊆ s ∧
+      (∀ x ∈ V, ContDiffAt ℝ 1 f x ∧ FiniteDimensional ℝ (fderiv ℝ f x).range ∧
+        Module.finrank ℝ (fderiv ℝ f x).range = r) ∧
+      ∀ x ∈ V, ∀ y ∈ V, f x = f y →
+        ∃ γ : ℝ → E, γ 0 = x ∧ γ 1 = y ∧
+          ∀ t ∈ Icc (0 : ℝ) 1, γ t ∈ V ∧ f (γ t) = f x ∧ DifferentiableAt ℝ γ t ∧
+            fderiv ℝ f (γ t) (deriv γ t) = 0 := by
+  obtain ⟨π, e, δ, -, -, hx₀, hsub, htgt, hfst, hfU, heU, hesymmU, hker, hconst⟩ :=
+    constantFiniteRank_reduction f x₀ r hf hfin hrank s hs
+  refine ⟨e.source, e.open_source, hx₀, hsub, hfU, fun x hx y hy hxy => ?_⟩
+  obtain ⟨γ, h0, h1, hγ⟩ := chart_fibre_path (π ∘ f) e (fun x _ => hfst x) _ _ htgt
+    (convex_ball 0 δ) (fun x hx => (heU x hx).differentiableAt one_ne_zero)
+    (fun p hp => (hesymmU p hp).differentiableAt one_ne_zero) hx hy (congrArg π hxy)
+  refine ⟨γ, h0, h1, fun t ht => ?_⟩
+  obtain ⟨hsrc, hfib, hdiff, hvel⟩ := hγ t ht
+  refine ⟨hsrc, hconst _ hsrc x hx hfib, hdiff, ?_⟩
+  have hmem : deriv γ t ∈ (fderiv ℝ (π ∘ f) (γ t)).ker := hvel
+  rw [hker _ hsrc] at hmem
+  exact hmem
+
+end FibrePath
+
+/-! ### Part D: the information form `4 ⟪Ds v, Ds w⟫` of a map into an inner product space -/
+
+section Information
+
+open scoped InnerProductSpace
+
+variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+/-- **D1.** The information form vanishes at `(v, v)` iff `Ds(θ) v = 0`. -/
+theorem information_null_iff (s : E → H) (θ v : E) :
+    4 * ⟪fderiv ℝ s θ v, fderiv ℝ s θ v⟫_ℝ = 0 ↔ fderiv ℝ s θ v = 0 := by
+  constructor
+  · intro h
+    exact inner_self_eq_zero.mp ((mul_eq_zero.mp h).resolve_left (by norm_num))
+  · intro h
+    rw [h, inner_zero_left, mul_zero]
+
+/-- **D1, the null space as a radical.** `v` is orthogonal to every `w` for the information
+form iff `Ds(θ) v = 0`. -/
+theorem information_radical_iff (s : E → H) (θ v : E) :
+    (∀ w, 4 * ⟪fderiv ℝ s θ v, fderiv ℝ s θ w⟫_ℝ = 0) ↔ fderiv ℝ s θ v = 0 :=
+  ⟨fun h => (information_null_iff s θ v).mp (h v),
+    fun h w => by rw [h, inner_zero_left, mul_zero]⟩
+
+/-- **D4, linear algebra.** For a continuous linear map `L : E → H` and a basis `b` of `E`, the
+matrix `(4 ⟪L bᵢ, L bⱼ⟫)` has the rank of `L`. -/
+theorem information_matrix_rank {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ E)
+    (L : E →L[ℝ] H) :
+    (Matrix.of fun i j => 4 * ⟪L (b i), L (b j)⟫_ℝ).rank = Module.finrank ℝ L.range := by
+  classical
+  let Φ : (ι → ℝ) →ₗ[ℝ] H := (L : E →ₗ[ℝ] H) ∘ₗ (b.equivFun.symm : (ι → ℝ) →ₗ[ℝ] E)
+  have hΦ : ∀ c : ι → ℝ, Φ c = ∑ j, c j • L (b j) := by
+    intro c
+    simp [Φ, Module.Basis.equivFun_symm_apply, map_sum]
+  have hmul : ∀ (c : ι → ℝ) (i : ι),
+      ((Matrix.of fun i j => 4 * ⟪L (b i), L (b j)⟫_ℝ).mulVec c) i = 4 * ⟪L (b i), Φ c⟫_ℝ := by
+    intro c i
+    rw [hΦ, inner_sum, Finset.mul_sum]
+    simp only [Matrix.mulVec, dotProduct, Matrix.of_apply, real_inner_smul_right]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  have hker : LinearMap.ker (Matrix.of fun i j => 4 * ⟪L (b i), L (b j)⟫_ℝ).mulVecLin =
+      LinearMap.ker Φ := by
+    ext c
+    simp only [LinearMap.mem_ker, Matrix.mulVecLin_apply]
+    constructor
+    · intro h
+      have h1 : ∀ i, ⟪L (b i), Φ c⟫_ℝ = 0 := fun i => by
+        have h2 := congrFun h i
+        rw [hmul] at h2
+        simpa using h2
+      have h3 : ⟪∑ j, c j • L (b j), Φ c⟫_ℝ = 0 := by
+        rw [sum_inner]
+        exact Finset.sum_eq_zero fun i _ => by rw [real_inner_smul_left, h1 i, mul_zero]
+      rw [← hΦ c] at h3
+      exact inner_self_eq_zero.mp h3
+    · intro h
+      funext i
+      rw [hmul, h, inner_zero_right, mul_zero]
+      rfl
+  have hrange : LinearMap.range Φ = L.range :=
+    LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _)
+  have h1 := LinearMap.finrank_range_add_finrank_ker
+    (Matrix.of fun i j => 4 * ⟪L (b i), L (b j)⟫_ℝ).mulVecLin
+  have h2 := LinearMap.finrank_range_add_finrank_ker Φ
+  rw [hker] at h1
+  rw [Matrix.rank, ← hrange]
+  omega
+
+variable [FiniteDimensional ℝ E]
+
+/-- **D2, the headline.** `s` is C¹ near `θ₀` with `Ds` of constant rank `r` near `θ₀`, and `g`
+is differentiable near `θ₀`. Then `Dg` vanishes on the null vectors of the information form at
+every point near `θ₀` iff `g` is constant on the fibres of `s` within some neighbourhood of
+`θ₀`. -/
+theorem information_sorting_germ {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (s : E → H) (θ₀ : E) (r : ℕ) (hs : ContDiffAt ℝ 1 s θ₀)
+    (hrank : ∀ᶠ x in 𝓝 θ₀, Module.finrank ℝ (fderiv ℝ s x).range = r) (g : E → G)
+    (hg : ∀ᶠ x in 𝓝 θ₀, DifferentiableAt ℝ g x) :
+    (∀ᶠ x in 𝓝 θ₀, ∀ v, 4 * ⟪fderiv ℝ s x v, fderiv ℝ s x v⟫_ℝ = 0 → fderiv ℝ g x v = 0) ↔
+      (∃ V ∈ 𝓝 θ₀, ∀ x ∈ V, ∀ y ∈ V, s x = s y → g x = g y) := by
+  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+  simp only [information_null_iff]
+  exact constantFiniteRank_sorting_germ s θ₀ r hs (.of_forall fun _ => inferInstance) hrank g hg
+
+/-- **D3: the local fibres of `s`, on one neighbourhood.** -/
+theorem information_local_fibres (s : E → H) (θ₀ : E) (r : ℕ) (hs : ContDiffAt ℝ 1 s θ₀)
+    (hrank : ∀ᶠ x in 𝓝 θ₀, Module.finrank ℝ (fderiv ℝ s x).range = r)
+    (U : Set E) (hU : U ∈ 𝓝 θ₀) :
+    ∃ V : Set E, IsOpen V ∧ θ₀ ∈ V ∧ V ⊆ U ∧
+      (∀ x ∈ V, ContDiffAt ℝ 1 s x ∧ Module.finrank ℝ (fderiv ℝ s x).range = r) ∧
+      (∀ c : H, IsPreconnected {x | x ∈ V ∧ s x = c}) ∧
+      (∀ (G : Type*) [NormedAddCommGroup G] [NormedSpace ℝ G] (g : E → G),
+        DifferentiableOn ℝ g V →
+          ((∀ x ∈ V, ∀ v, 4 * ⟪fderiv ℝ s x v, fderiv ℝ s x v⟫_ℝ = 0 → fderiv ℝ g x v = 0) ↔
+            (∀ x ∈ V, ∀ y ∈ V, s x = s y → g x = g y)) ∧
+          ((∀ x ∈ V, ∀ y ∈ V, s x = s y → g x = g y) →
+            ∃ g' : H → G, (∀ x ∈ V, g x = g' (s x)) ∧ ∀ x ∈ V, DifferentiableAt ℝ g' (s x))) ∧
+      (∀ x ∈ V, ∀ v : E, 4 * ⟪fderiv ℝ s x v, fderiv ℝ s x v⟫_ℝ = 0 ↔
+        ∃ γ : ℝ → E, γ 0 = x ∧ HasDerivAt γ v 0 ∧ ∀ᶠ t in 𝓝 (0 : ℝ), s (γ t) = s x) := by
+  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+  obtain ⟨V, hVo, hθ, hsub, hsV, hconn, hsort, hcurve⟩ :=
+    constantFiniteRank_local_fibres s θ₀ r hs (.of_forall fun _ => inferInstance) hrank U hU
+  refine ⟨V, hVo, hθ, hsub, fun x hx => ⟨(hsV x hx).1, (hsV x hx).2.2⟩, hconn, ?_, ?_⟩
+  · intro G _ _ g hg
+    simp only [information_null_iff]
+    exact hsort G g hg
+  · intro x hx v
+    rw [information_null_iff]
+    exact hcurve x hx v
+
+omit [FiniteDimensional ℝ E] in
+/-- **D2 with the rank read on the information matrix.** As `information_sorting_germ`, with the
+hypothesis: in a basis `b` of `E`, the matrix `(4 ⟪Ds(x) bᵢ, Ds(x) bⱼ⟫)` has rank `r` for `x` near
+`θ₀`. -/
+theorem information_sorting_germ_of_matrix_rank {G : Type*} [NormedAddCommGroup G]
+    [NormedSpace ℝ G] {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ E)
+    (s : E → H) (θ₀ : E) (r : ℕ) (hs : ContDiffAt ℝ 1 s θ₀)
+    (hrank : ∀ᶠ x in 𝓝 θ₀,
+      (Matrix.of fun i j => 4 * ⟪fderiv ℝ s x (b i), fderiv ℝ s x (b j)⟫_ℝ).rank = r)
+    (g : E → G) (hg : ∀ᶠ x in 𝓝 θ₀, DifferentiableAt ℝ g x) :
+    (∀ᶠ x in 𝓝 θ₀, ∀ v, 4 * ⟪fderiv ℝ s x v, fderiv ℝ s x v⟫_ℝ = 0 → fderiv ℝ g x v = 0) ↔
+      (∃ V ∈ 𝓝 θ₀, ∀ x ∈ V, ∀ y ∈ V, s x = s y → g x = g y) := by
+  haveI : FiniteDimensional ℝ E := Module.Finite.of_basis b
+  refine information_sorting_germ s θ₀ r hs (hrank.mono fun x hx => ?_) g hg
+  rw [← information_matrix_rank b]
+  exact hx
+
+/-- **E2 for the information form.** Near `θ₀`, two parameters with the same `s` are joined by a
+curve that stays in their fibre and whose velocity is a null vector of the information form at
+every time of `[0, 1]`. -/
+theorem information_fibre_path (s : E → H) (θ₀ : E) (r : ℕ) (hs : ContDiffAt ℝ 1 s θ₀)
+    (hrank : ∀ᶠ x in 𝓝 θ₀, Module.finrank ℝ (fderiv ℝ s x).range = r)
+    (U : Set E) (hU : U ∈ 𝓝 θ₀) :
+    ∃ V : Set E, IsOpen V ∧ θ₀ ∈ V ∧ V ⊆ U ∧
+      (∀ x ∈ V, ContDiffAt ℝ 1 s x ∧ Module.finrank ℝ (fderiv ℝ s x).range = r) ∧
+      ∀ x ∈ V, ∀ y ∈ V, s x = s y →
+        ∃ γ : ℝ → E, γ 0 = x ∧ γ 1 = y ∧
+          ∀ t ∈ Icc (0 : ℝ) 1, γ t ∈ V ∧ s (γ t) = s x ∧ DifferentiableAt ℝ γ t ∧
+            4 * ⟪fderiv ℝ s (γ t) (deriv γ t), fderiv ℝ s (γ t) (deriv γ t)⟫_ℝ = 0 := by
+  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+  obtain ⟨V, hVo, hθ, hsub, hsV, hpath⟩ :=
+    constantFiniteRank_fibre_path s θ₀ r hs (.of_forall fun _ => inferInstance) hrank U hU
+  refine ⟨V, hVo, hθ, hsub, fun x hx => ⟨(hsV x hx).1, (hsV x hx).2.2⟩, ?_⟩
+  simp only [information_null_iff]
+  exact hpath
+
+/-- **E1 for the information form.** `s` is C¹ near `θ₀` with `Ds` of constant rank, `ρ` is C¹
+near `θ₀`, and near `θ₀` the null vectors of the information form are the vectors killed by
+`Dρ`. Then on some neighbourhood of `θ₀` two points have the same `s` iff they have the same
+`ρ`. -/
+theorem information_same_fibres {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (s : E → H) (ρ : E → F) (θ₀ : E) (r : ℕ) (hs : ContDiffAt ℝ 1 s θ₀)
+    (hρ : ContDiffAt ℝ 1 ρ θ₀)
+    (hrank : ∀ᶠ x in 𝓝 θ₀, Module.finrank ℝ (fderiv ℝ s x).range = r)
+    (hnull : ∀ᶠ x in 𝓝 θ₀, ∀ v,
+      4 * ⟪fderiv ℝ s x v, fderiv ℝ s x v⟫_ℝ = 0 ↔ fderiv ℝ ρ x v = 0) :
+    ∃ V ∈ 𝓝 θ₀, ∀ x ∈ V, ∀ y ∈ V, s x = s y ↔ ρ x = ρ y := by
+  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+  refine same_fibres_of_same_kernels s ρ θ₀ r hs hρ (.of_forall fun _ => inferInstance) hrank ?_
+  filter_upwards [hnull] with x hx
+  ext v
+  simp only [LinearMap.mem_ker, ContinuousLinearMap.coe_coe]
+  rw [← information_null_iff]
+  exact hx v
+
+end Information
 
 end LocalFibres
 
@@ -1036,6 +1692,26 @@ end LocalFibres
 #guard_msgs in
 #print axioms LocalFibres.ker_comp_eq_ker_of_finrank
 
+/-- info: 'LocalFibres.finiteDimensional_range_of_finrank_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.finiteDimensional_range_of_finrank_pos
+
+/-- info: 'LocalFibres.constantFiniteRank_reduction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.constantFiniteRank_reduction
+
+/-- info: 'LocalFibres.constantFiniteRank_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.constantFiniteRank_factor
+
+/-- info: 'LocalFibres.constantFiniteRank_local_fibres' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.constantFiniteRank_local_fibres
+
+/-- info: 'LocalFibres.constantFiniteRank_sorting_germ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.constantFiniteRank_sorting_germ
+
 /-- info: 'LocalFibres.constantRank_reduction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LocalFibres.constantRank_reduction
@@ -1052,6 +1728,62 @@ end LocalFibres
 #guard_msgs in
 #print axioms LocalFibres.constantRank_sorting_germ
 
+/-- info: 'LocalFibres.constantFiniteRank_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.constantFiniteRank_normal_form
+
 /-- info: 'LocalFibres.constantRank_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LocalFibres.constantRank_normal_form
+
+/-- info: 'LocalFibres.finrank_range_eq_of_ker_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.finrank_range_eq_of_ker_eq
+
+/-- info: 'LocalFibres.same_fibres_of_same_kernels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.same_fibres_of_same_kernels
+
+/-- info: 'LocalFibres.chart_fibre_path' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.chart_fibre_path
+
+/-- info: 'LocalFibres.submersion_fibre_path' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.submersion_fibre_path
+
+/-- info: 'LocalFibres.constantFiniteRank_fibre_path' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.constantFiniteRank_fibre_path
+
+/-- info: 'LocalFibres.information_null_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.information_null_iff
+
+/-- info: 'LocalFibres.information_radical_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.information_radical_iff
+
+/-- info: 'LocalFibres.information_matrix_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.information_matrix_rank
+
+/-- info: 'LocalFibres.information_sorting_germ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.information_sorting_germ
+
+/-- info: 'LocalFibres.information_local_fibres' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.information_local_fibres
+
+/-- info: 'LocalFibres.information_sorting_germ_of_matrix_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.information_sorting_germ_of_matrix_rank
+
+/-- info: 'LocalFibres.information_fibre_path' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.information_fibre_path
+
+/-- info: 'LocalFibres.information_same_fibres' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LocalFibres.information_same_fibres
